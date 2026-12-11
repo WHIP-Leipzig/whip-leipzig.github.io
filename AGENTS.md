@@ -5,7 +5,8 @@ itself, see [README.md](README.md).
 
 ## What this is
 
-A fully static [Eleventy](https://www.11ty.dev/) site, bilingual (DE/EN), served via GitHub
+A fully static [Eleventy](https://www.11ty.dev/) site in three variants (DE, DE in einfache
+Sprache, EN), served via GitHub
 Pages. No backend, no build step beyond Eleventy + Sass, no client-side JavaScript at all.
 
 ## Commands
@@ -22,13 +23,28 @@ must stay in sync, as must `node-version` in `.github/workflows/main.yml` and th
 instructions in the README.
 
 Before any commit that touches templates/data/config: `npm run build` must run without errors
-and produce all expected pages under `_site/` (currently 22 files: DE and EN pages,
-`sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
+and produce all expected pages under `_site/` (currently 27 files: DE, einfache-Sprache and EN
+pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
 
 ## Structure worth knowing
 
 - `_src/*.md` = German content, `_src/en/*.md` = English content. These are independent files,
   not an automated translation.
+- `_src/einfach/*.md` = German in einfache Sprache (written to DIN 8581-1), served under
+  `/einfach/` with the **same slugs as German**. It covers the content pages only: legal pages
+  (Datenschutz, Impressum) deliberately have no einfache-Sprache version, and its footer links
+  to the standard German ones. A content change in German usually needs the same change here,
+  rewritten in einfache Sprache (short sentences, one statement each, terms like Konsens or
+  Safer Space explained on first use, "du" throughout, no abbreviations like "ggf.").
+  - The switcher gets its target from the files present in `_src/einfach/`: a page without a
+    file there links to `/einfach/` instead. Nothing else to register.
+  - Its nav, footer links and FAQ overview live in `_src/einfach/einfach.11tydata.json`, under
+    one `einfach` key — not as `navigation`/`legallinks`, which the data cascade would merge
+    into the global arrays.
+  - FAQ questions are written as `<h2 id="...">` with the **same id** as the matching question
+    in `_src/faq.md`, so deep links work the same in both; keep them in step.
+  - These pages emit no `hreflang` links (they are German too) and no Event JSON-LD (the
+    standard German homepage already does).
 - `_src/_data/slugTranslations.json` maps German slugs to English ones (e.g. `konzept` →
   `concept`). This one file drives two things at once:
   - the language switcher in the header (`translateUrl` filter in `.eleventy.js`)
@@ -38,13 +54,13 @@ and produce all expected pages under `_site/` (currently 22 files: DE and EN pag
   nowhere.
 - `_src/_data/navigation.json` / `_src/en/en.11tydata.json` (the `navigation` field) and
   `_src/_data/legallinks.json` / the same file (`legallinks` field) maintain header and footer
-  navigation separately per language. A new page in the main nav needs entries in both language
-  variants.
+  navigation separately per language. A new page in the main nav needs entries in all three
+  variants (see einfache Sprache above).
 - The grouped "Auf einen Blick" / "At a glance" overview atop the FAQ comes from
   `_src/_data/faqOverview.json` (DE) and the `faqOverview` field in `_src/en/en.11tydata.json`
   (EN): one entry per `##` question, holding its heading id and a short label. The FAQ body is
   sorted in the same group order. Adding, renaming or moving a question means updating both
-  the page and its overview entry, in both languages — the `faqOverviewCheck` transform in
+  the page and its overview entry, in all three variants — the `faqOverviewCheck` transform in
   `.eleventy.js` fails the build until the two match.
 - `site.name` from `_src/_data/site.json` is the site-wide title suffix (`<title>`, `og:title`,
   `twitter:title` all render as `{{ title }} | {{ site.name }}` in `header.njk`). There is no

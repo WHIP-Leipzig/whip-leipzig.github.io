@@ -1,9 +1,14 @@
-{% set navigation = navigation %}
 {% set page = page %}
-{% set isEnglish = page.url and page.url.startsWith("/en/") %}
+{% set variant = page.url | urlVariant %}
+{% set isEnglish = variant == "en" %}
+{% set isEinfach = variant == "einfach" %}
+{#- einfache-Sprache pages keep their nav in their own data key: the data cascade would merge a
+    second `navigation` array into the global one instead of replacing it. #}
+{% set navigation = einfach.navigation if isEinfach else navigation %}
 {% set docLang = "en" if isEnglish else (lang or "de") %}
-{% set homeUrl = "/en/" if isEnglish else "/" %}
+{% set homeUrl = "/en/" if isEnglish else ("/einfach/" if isEinfach else "/") %}
 {% set deUrl = page.url | translateUrl("de") %}
+{% set einfachUrl = page.url | translateUrl("einfach") %}
 {% set enUrl = page.url | translateUrl("en") %}
 {% set defaultDescription = "The WHIP Stammtisch in Leipzig: a safer space for people under 40 to discuss BDSM, built on consent and respect." if isEnglish else "Der WHIP-Stammtisch in Leipzig: ein Safer Space für Menschen unter 40 zum Austausch über BDSM, basierend auf Konsens und Respekt." %}
 {% set metaDescription = description or defaultDescription %}
@@ -32,9 +37,13 @@
   <link rel="stylesheet" href="/assets/css/app.css" />
   <meta name="description" content="{{ metaDescription }}" />
   <link rel="canonical" href="{{ canonicalUrl }}" />
+  {#- No hreflang on einfache-Sprache pages: they are German too, so they can't be a separate
+      hreflang alternate, and they shouldn't claim the standard German page as their own. #}
+  {%- if not isEinfach %}
   <link rel="alternate" hreflang="de" href="{{ site.url }}{{ deUrl }}" />
   <link rel="alternate" hreflang="en" href="{{ site.url }}{{ enUrl }}" />
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ deUrl }}" />
+  {%- endif %}
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="{{ site.name }}" />
   <meta property="og:title" content="{{ fullTitle }}" />
@@ -58,23 +67,22 @@
 </head>
 <body>
   <header class="container">
-    <nav class="lang-nav" aria-label="Language switch">
+    {%- macro langItem(currentVariant, itemVariant, url, label, itemLang) %}
+        <li>
+          {% if currentVariant == itemVariant %}
+            <strong aria-current="page" lang="{{ itemLang }}">{{ label }}</strong>
+          {% else %}
+            <a href="{{ url }}" hreflang="{{ itemLang }}" lang="{{ itemLang }}">{{ label }}</a>
+          {% endif %}
+        </li>
+    {%- endmacro %}
+    <nav class="lang-nav" aria-label="{{ 'Language' if isEnglish else 'Sprache' }}">
       <ul>
-        <li>
-          {% if docLang == "de" %}
-            <strong>DE</strong>
-          {% else %}
-            <a href="{{ deUrl }}" hreflang="de">DE</a>
-          {% endif %}
-        </li>
+        {{- langItem(variant, "de", deUrl, "DE", "de") }}
         <li aria-hidden="true">|</li>
-        <li>
-          {% if docLang == "en" %}
-            <strong>EN</strong>
-          {% else %}
-            <a href="{{ enUrl }}" hreflang="en">EN</a>
-          {% endif %}
-        </li>
+        {{- langItem(variant, "einfach", einfachUrl, "Einfache Sprache", "de") }}
+        <li aria-hidden="true">|</li>
+        {{- langItem(variant, "en", enUrl, "EN", "en") }}
       </ul>
     </nav>
     <nav aria-label="Navigation">
@@ -88,7 +96,7 @@
       <ul>
         {%- for entry in navigation %}
         {%- set entryIsEnglish = entry.url and entry.url.startsWith("/en/") %}
-        {%- if (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
+        {%- if isEinfach or (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
         <li>
           {% if entry.url == page.url %}
             <strong>{{ entry.title }}</strong>

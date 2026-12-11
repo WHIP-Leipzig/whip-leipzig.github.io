@@ -62,6 +62,7 @@ _src/
 │   ├── css/                       ← SCSS auf Basis von Pico CSS
 │   ├── fonts/                      ← selbst gehostete WOFF2-Schrift
 │   └── img/                         ← Logo
+├── einfach/                           ← deutsche Inhalte in einfacher Sprache (DIN 8581-1), ohne Rechtstexte
 ├── en/                                ← englische Inhalte, spiegeln die deutschen Seiten
 ├── *.md                                ← deutsche Inhalte: Startseite, FAQ, Konzept, Prinzipien, Kontakt, rechtliche Seiten
 ├── feed.11ty.js                         ← generiert den iCal-Feed /treffen.ics aus den Terminen
@@ -73,6 +74,12 @@ _src/
 
 Deutsch liegt direkt unter `_src/`, Englisch unter `_src/en/`. Beides sind unabhängige
 Markdown-Dateien, es gibt keine automatische Übersetzung.
+
+Unter `_src/einfach/` liegen die Inhaltsseiten zusätzlich in einfacher Sprache nach DIN 8581-1,
+erreichbar unter `/einfach/` mit denselben Slugs wie die deutschen Seiten. Datenschutz und
+Impressum gibt es dort bewusst nicht, verlinkt werden die normalen deutschen Fassungen. Der
+Sprachumschalter zeigt `DE | Einfache Sprache | EN`; fehlt einer Seite die einfache Fassung,
+führt der Link auf `/einfach/`.
 
 Die URL der jeweils anderen Sprachversion für den Sprachumschalter im Header wird über den
 `translateUrl`-Filter in [.eleventy.js](.eleventy.js) berechnet. Da sich deutsche und englische

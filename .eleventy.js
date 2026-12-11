@@ -1,8 +1,10 @@
+import { readdirSync } from "node:fs";
 import { IdAttributePlugin } from "@11ty/eleventy";
 import eleventySass from "eleventy-sass";
 import slugTranslations from "./_src/_data/slugTranslations.json" with { type: "json" };
 import faqOverviewDe from "./_src/_data/faqOverview.json" with { type: "json" };
 import enData from "./_src/en/en.11tydata.json" with { type: "json" };
+import einfachData from "./_src/einfach/einfach.11tydata.json" with { type: "json" };
 import {
   berlinIsoDateTime,
   formatTime,
@@ -33,28 +35,49 @@ const dateFormatter = new Intl.DateTimeFormat("de-DE", {
   timeZone: "UTC",
 });
 
-const faqOverviewFor = (url) => (url.startsWith("/en/") ? enData.faqOverview : faqOverviewDe);
+// The site's three variants: German ("de", directly under _src/), German in einfache Sprache
+// ("einfach", _src/einfach/, same slugs as German) and English ("en", _src/en/, own slugs).
+function urlVariant(url) {
+  if (url.startsWith("/en/")) return "en";
+  if (url.startsWith("/einfach/")) return "einfach";
+  return "de";
+}
+
+const faqOverviewFor = (url) => ({
+  de: faqOverviewDe,
+  einfach: einfachData.einfach.faqOverview,
+  en: enData.faqOverview,
+})[urlVariant(url)];
 
 const escapeHtml = (str) =>
   str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-// Given a page url in either language, return the equivalent url in targetLang ("de" or "en").
-function translateUrl(url, targetLang) {
-  if (url === "/" || url === "/en/") {
-    return targetLang === "en" ? "/en/" : "/";
-  }
+// Slugs that have an einfache-Sprache version: every Markdown file in _src/einfach/. Pages without
+// one (the legal pages) send the switcher to the einfache-Sprache homepage instead.
+const einfachSlugs = new Set(
+  readdirSync("_src/einfach").filter((file) => file.endsWith(".md")).map((file) => file.slice(0, -3))
+);
 
-  const isEnglish = url.startsWith("/en/");
-  if ((isEnglish && targetLang === "en") || (!isEnglish && targetLang === "de")) {
-    return url;
+// The German slug of a page url in any variant; "" for a homepage.
+function deSlugOf(url) {
+  const slug = url.replace(/^\/(en|einfach)\//, "/").slice(1).replace(/\.html$/, "");
+  if (urlVariant(url) !== "en") {
+    return slug;
   }
+  return Object.keys(slugTranslations).find((de) => slugTranslations[de] === slug) || slug;
+}
 
-  const slug = url.replace(/^\/en\//, "/").slice(1).replace(/\.html$/, "");
-  if (isEnglish) {
-    const deSlug = Object.keys(slugTranslations).find((de) => slugTranslations[de] === slug) || slug;
-    return `/${deSlug}.html`;
+// Given a page url in any variant, return the equivalent url in targetVariant ("de", "einfach"
+// or "en").
+function translateUrl(url, targetVariant) {
+  const slug = deSlugOf(url);
+  if (targetVariant === "en") {
+    return slug ? `/en/${slugTranslations[slug] || slug}.html` : "/en/";
   }
-  return `/en/${slugTranslations[slug] || slug}.html`;
+  if (targetVariant === "einfach") {
+    return einfachSlugs.has(slug) ? `/einfach/${slug}.html` : "/einfach/";
+  }
+  return slug ? `/${slug}.html` : "/";
 }
 
 const eventNames = {
@@ -64,6 +87,7 @@ const eventNames = {
 
 export default function(eleventyConfig) {
   eleventyConfig.addFilter("translateUrl", translateUrl);
+  eleventyConfig.addFilter("urlVariant", urlVariant);
 
   // JSON-LD (schema.org Event) for the upcoming meetings listed on the homepage.
   // Only the city is given as the event location: the exact venue is intentionally not
@@ -96,9 +120,9 @@ export default function(eleventyConfig) {
   });
 
   // Grouped table of contents at the top of the FAQ, from faqOverview (_data/faqOverview.json
-  // for DE, en.11tydata.json for EN). Kept in sync with the actual headings by the
-  // faqOverviewCheck transform below. Read straight from the files rather than the data
-  // cascade: Eleventy deep-merges the two, concatenating the DE and EN group arrays.
+  // for DE, einfach.11tydata.json for einfache Sprache, en.11tydata.json for EN). Kept in sync
+  // with the actual headings by the faqOverviewCheck transform below. Read straight from the
+  // files rather than the data cascade: Eleventy deep-merges them, concatenating group arrays.
   eleventyConfig.addShortcode("faqOverview", function() {
     const overview = faqOverviewFor(this.page.url);
     const groups = overview.groups.map((group) => {
@@ -116,7 +140,7 @@ export default function(eleventyConfig) {
   // order — e.g. a question was added, renamed (its id changes) or moved without updating it.
   eleventyConfig.addTransform("faqOverviewCheck", function(content) {
     const url = this.page.url;
-    if (url !== "/faq.html" && url !== "/en/faq.html") {
+    if (!["/faq.html", "/einfach/faq.html", "/en/faq.html"].includes(url)) {
       return content;
     }
     const overview = faqOverviewFor(url);

@@ -1,0 +1,65 @@
+{% set meetings = meetings | upcoming %}
+{% include "templates/header.njk" %}
+
+  <main class="container">
+    <h1 id="welcome">{{ title }}</h1>
+      <p>
+        WHIP ist eine Gruppe in Leipzig. Wir treffen uns regelmäßig und reden über BDSM.
+        Schön, dass du da bist!
+      </p>
+      <p>
+        BDSM ist ein Sammel-Begriff. Er steht für Vorlieben rund um Macht, Kontrolle und Schmerz.
+        Dabei machen alle Beteiligten freiwillig mit.
+      </p>
+      <p>
+        Bei uns kannst du offen über BDSM reden. Niemand drängt dich zu etwas.
+        Nichts soll zu viel für dich werden.
+        So einen geschützten Ort nennt man auch Safer Space.
+      </p>
+      <p>
+        <strong>Wichtig: Wir sind keine Partner-Börse. Wir vermitteln keine Kontakte.</strong>
+      </p>
+      <p>Mehr über uns:</p>
+      <ul>
+        <li><a href="/einfach/konzept.html">Konzept</a>: Für wen ist WHIP? Worum geht es bei uns?</li>
+        <li><a href="/einfach/prinzipien.html">Prinzipien</a>: Wie gehen wir miteinander um?</li>
+        <li><a href="/einfach/faq.html">Fragen und Antworten</a>: Hier steht fast alles andere.</li>
+      </ul>
+    {{content | safe}}
+    <h2>Unsere nächsten Treffen</h2>
+    {% if meetings.length %}
+    <ul>
+      {% for meeting in meetings %}
+        <li>
+          {% switch meeting.type %}
+            {% case "meeting" %}
+              <a href="/einfach/faq.html#was-fuer-treffen-gibt-es-beim-whip">WHIP-Stammtisch</a>:
+            {% case "play" %}
+              <a href="/einfach/faq.html#was-fuer-treffen-gibt-es-beim-whip">Play-WHIP</a>:
+          {% endswitch %}
+          {% meetingDate meeting.date, 'de' %}
+          {% if meeting.topic %}
+          <br />
+          Thema: "{{ meeting.topic }}"
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p>Bald gibt es neue Termine.</p>
+    {% endif %}
+    <section class="cta">
+      <p><strong>Du möchtest zu einem Treffen kommen?</strong> Wie schön! Melde dich bitte vorher bei uns. Hier steht, wie das geht.</p>
+      <a href="/einfach/faq.html#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen" role="button" class="outline">So meldest du dich bei uns</a>
+    </section>
+    <aside>
+      <h3>Gut zu wissen:</h3>
+      <ul>
+        <li>Jemand hat deine Grenzen nicht beachtet? <a href="/einfach/faq.html#was-mache-ich-wenn-jemand-meine-grenzen-ueberschreitet">Hier steht, was du tun kannst.</a></li>
+        <li>Du kannst unsere Termine in deinem Kalender abonnieren. Dann siehst du neue Termine sofort. <a href="/{{ calendar.permalink }}">Hier geht es zum Kalender-Abo.</a> Du kannst auch diese Adresse in deinen Kalender eintragen: <code>{{ site.url }}/{{ calendar.permalink }}</code></li>
+        <li>Wir haben ein Werkzeug für Konsens gebaut. Konsens heißt: Alle stimmen zu. Das Werkzeug heißt „Kinkburst“. <a href="{{ site.kinkburst }}">Hier findest du Kinkburst.</a></li>
+      </ul>
+    </aside>
+  </main>
+
+{% include "templates/footer.njk" %}

@@ -1,12 +1,13 @@
-{% set navigation = legallinks %}
-{% set isEnglish = page.url and page.url.startsWith("/en/") %}
+{% set variant = page.url | urlVariant %}
+{% set isEnglish = variant == "en" %}
+{% set navigation = einfach.legallinks if variant == "einfach" else legallinks %}
 
   <footer class="container">
     <nav aria-label="{{ 'Legal information' if isEnglish else 'Rechtliche Informationen' }}">
       <ul>
         {%- for entry in navigation %}
         {%- set entryIsEnglish = entry.url and entry.url.startsWith("/en/") %}
-        {%- if (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
+        {%- if variant == "einfach" or (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
         <li>
           {% if entry.url == page.url %}
             <strong>{{ entry.title }}</strong>
