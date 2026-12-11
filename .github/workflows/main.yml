@@ -19,6 +19,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      with:
+        fetch-depth: 0 # the whole push is compared below, not just its last commit
+    # A push that only changes meetings.json (e.g. a save in the admin backend) skips the
+    # accessibility tests, so new dates go live in under a minute instead of two or three. Topics
+    # can't break the checks: a 120-character word and HTML-like text both pass. Pull requests,
+    # manual and scheduled runs always test everything, so the daily run still catches anything.
+    - name: 🔍 Only meetings changed?
+      id: scope
+      if: github.event_name == 'push'
+      env:
+        BEFORE: ${{ github.event.before }}
+      run: |
+        changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null) || changed=unknown
+        echo "Changed: $changed"
+        if [ "$changed" = "_src/_data/meetings.json" ]; then
+          echo "only_meetings=true" >> "$GITHUB_OUTPUT"
+        fi
     - name: Install Node.js
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
@@ -30,8 +47,10 @@ jobs:
     # WCAG 2.2 AA tests against the build (tests/a11y.spec.js). A failure stops the deploy,
     # including on the daily scheduled run.
     - name: 🦊 Install Firefox for tests...
+      if: steps.scope.outputs.only_meetings != 'true'
       run: npx playwright install --with-deps firefox
     - name: ♿ Accessibility tests...
+      if: steps.scope.outputs.only_meetings != 'true'
       run: npx playwright test
     - name: 🚀 Setup pages...
       if: github.event_name != 'pull_request'

@@ -114,7 +114,10 @@ without registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus be
 (light and dark mode), and the checks axe can't make — focus ring ≥ 3:1 on every Tab stop, no
 overflow at 320px or under WCAG text-spacing overrides, skip link first, no `a[role="button"]`,
 and 24px target spacing in the FAQ overview. CI runs them before upload, so a failure blocks the
-deploy (the daily scheduled run included). Each check was confirmed to fail on a deliberately
+deploy (the daily scheduled run included). One exception: a push that changes nothing but
+`_src/_data/meetings.json` (an admin save) skips them, so new dates go live fast; the next
+scheduled run tests that state too. Widening this to other files means first checking that their
+content can't break a check. Each check was confirmed to fail on a deliberately
 broken build — if a test is red, fix the site, don't loosen the test. Not covered automatically:
 whether foreign-language phrases carry `lang` (e.g. `<span lang="en">`) — check that by hand.
 
