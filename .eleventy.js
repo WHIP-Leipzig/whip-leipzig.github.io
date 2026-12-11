@@ -116,7 +116,12 @@ export default function(eleventyConfig) {
         url: `${siteUrl}${pageUrl}`,
       };
     });
-    return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+    // This lands inside <script type="application/ld+json">, and topics are free text from the
+    // admin: escape <, > and & so a topic like "</script>…" can't end the script element early.
+    return JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026");
   });
 
   // Grouped table of contents at the top of the FAQ, from faqOverview (_data/faqOverview.json
