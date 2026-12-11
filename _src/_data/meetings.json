@@ -18,5 +18,25 @@
     "type": "play",
     "date": "2026-12-08",
     "topic": ""
+  },
+  {
+    "type": "meeting",
+    "date": "2027-02-05",
+    "topic": ""
+  },
+  {
+    "type": "play",
+    "date": "2027-02-09",
+    "topic": ""
+  },
+  {
+    "type": "meeting",
+    "date": "2027-03-05",
+    "topic": ""
+  },
+  {
+    "type": "play",
+    "date": "2027-03-09",
+    "topic": ""
   }
 ]
