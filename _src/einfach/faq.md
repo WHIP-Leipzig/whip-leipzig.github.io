@@ -133,9 +133,13 @@ Komm in Kleidung, in der du dich wohlfühlst. Du kannst dich vor Ort auch umzieh
 
 <h2 id="gibt-es-vor-ort-speisen-getraenke">Gibt es dort Essen und Trinken?</h2>
 
+### WHIP-Stammtisch
 Es gibt Getränke. Den Preis suchst du selbst aus. Dafür gibt es eine Preis-Spanne. Zahl so viel, wie du kannst.
 
 Essen kannst du mitbringen. Direkt gegenüber gibt es auch Kebab und Pizza. Beides gibt es auch vegan.
+
+### Play-WHIP
+Es gibt Getränke. Essen kannst du mitbringen. In der Nähe kannst du auch viel zu essen kaufen.
 
 <h2 id="kostet-der-besuch-etwas">Kostet der Besuch etwas?</h2>
 

@@ -73,7 +73,11 @@ Am besten in dem Outfit, in dem du dich am wohlsten fühlst.
 Kommt in den Outfits, in denen ihr euch wohlfühlt oder zieht euch ggf. vor Ort noch bequem/schick/sexy an, wenn ihr das möchtet. Ihr habt die Wahl.
 
 ## Gibt es vor Ort Speisen/Getränke?
+### WHIP-Stammtisch
 Es gibt in der Location Getränke mit einem Preis, der sich in einem angegebenen Rahmen, je nach eigenen Möglichkeiten, selbst ausgesucht werden kann. Essen kann mitgebracht werden, direkt gegenüber gibt es die Möglichkeit Kebab und Pizza (auch vegan) zu bekommen. 
+
+### Play-WHIP
+Es gibt in der Location Getränke. Essen kann mitgebracht werden, in der Nähe gibt es viele Möglichkeiten sich zu versorgen.
 
 ## Kostet der Besuch etwas?
 Nein, der Besuch kostet nichts. Es wäre aber schön, wenn die Orte an denen wir sein dürfen ein wenig davon haben. Wenn ihr daher über den Abend ein paar Getränke bestellen könnt, wäre das großartig.  

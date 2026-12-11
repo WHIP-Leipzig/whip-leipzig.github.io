@@ -71,7 +71,11 @@ Wear the outfit in which you feel most comfortable.
 Come in whatever outfit you feel comfortable in or change into something comfy/chic/sexy on site if you like. It's your choice.
 
 ## Are there food/drinks on site?
+### WHIP meetup
 There are drinks at the venue and you can choose what to pay for them within a given range, depending on your own means. You can bring your own food. Directly opposite, you can get kebab and pizza (vegan options too). 
+
+### Play-WHIP
+There are drinks at the venue. You can bring your own food, and there are plenty of places nearby to get something to eat.
 
 ## Does a visit cost anything?
 No, visiting doesn't cost anything. However, it would be nice if the venues that host us get a little something out of it. So if you can order a few drinks over the evening, that would be great.  
