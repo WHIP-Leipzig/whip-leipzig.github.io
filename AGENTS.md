@@ -79,6 +79,12 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   through the `upcoming` filter (`.eleventy.js`), so past dates disappear on the next build; a
   daily `schedule` trigger in `.github/workflows/main.yml` makes sure that build happens. The
   iCal feed keeps all entries.
+- `_src/_data/meetingRules.json` is read by the admin backend (separate repo `whip-admin`), not by
+  the site: it holds the regular schedule ("1st Friday = Stammtisch, 2nd Tuesday = Play-WHIP")
+  the backend uses to suggest upcoming meetings. `weekday` is an English lowercase day name,
+  `week` the n-th occurrence in the month. The admin also commits `meetings.json` changes to
+  this repo as "WHIP Backend <backend@whip-leipzig.de>" — keep the file's shape (array of
+  `{type, date, topic}`) stable, since the admin validates and rewrites it.
 
 ## Legal pages (privacy policy, imprint, accessibility statement) — handle with care
 

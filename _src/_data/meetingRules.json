@@ -1,0 +1,7 @@
+{
+  "suggestMonths": 3,
+  "rules": [
+    { "type": "meeting", "weekday": "friday", "week": 1 },
+    { "type": "play", "weekday": "tuesday", "week": 2 }
+  ]
+}
