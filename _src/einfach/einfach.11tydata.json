@@ -8,7 +8,8 @@
     "legallinks": [
       { "url": "/einfach/kontakt.html", "title": "Kontakt" },
       { "url": "/datenschutz.html", "title": "Datenschutz" },
-      { "url": "/impressum.html", "title": "Impressum" }
+      { "url": "/impressum.html", "title": "Impressum" },
+      { "url": "/barrierefreiheit.html", "title": "Barrierefreiheit" }
     ],
     "faqOverview": {
       "title": "Alle Fragen auf einen Blick",

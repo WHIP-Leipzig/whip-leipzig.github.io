@@ -2,8 +2,8 @@
 {% include "templates/header.njk" %}
   <script type="application/ld+json">{% eventsJsonLd meetings, "de", page.url, site.url %}</script>
 
-  <main class="container">
-    <h1 id="welcome">{{ title }}</h1>
+  <main id="main" class="container">
+    <h1 id="welcome" lang="en">{{ title }}</h1>
       <p>
         Willkommen bei der WHIP BDSM-Community in Leipzig! Schön, dass du da bist.<br/>
         Wir möchten einen Safer Space bieten, in dem du dich mit Gleichgesinnten über BDSM austauschen und öffnen kannst, ohne dass es zu intensiv oder unangenehm wird.
@@ -39,10 +39,10 @@
     {% endif %}
     <section class="cta">
       <p><strong>Du möchtest vorbeikommen?</strong> Wie schön! Lies vorher bitte kurz, wie du Kontakt zu uns aufnimmst. Dann klappt der Start ganz leicht.</p>
-      <a href="faq.html#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen" role="button" class="outline">So meldest du dich bei uns</a>
+      <a href="faq.html#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen" class="cta-link">So meldest du dich bei uns</a>
     </section>
-    <aside>
-      <h3>Tipps:</h3>
+    <aside aria-labelledby="tips">
+      <h3 id="tips">Tipps:</h3>
       <ul>
         <li>Ist etwas nicht okay für dich? <a href="faq.html#was-mache-ich-wenn-jemand-meine-grenzen-ueberschreitet">Hier erfährst du, was du tun kannst.</a></li>
         <li>Mit <a href="/{{ calendar.permalink }}">unserem Kalender-Abo</a> bist du immer über neue Termine informiert. Alternativ kannst du <code>{{ site.url }}/{{ calendar.permalink }}</code> im Kalender deiner Wahl hinzufügen.</li>

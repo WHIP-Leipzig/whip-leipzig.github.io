@@ -10,9 +10,9 @@
         {%- if variant == "einfach" or (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
         <li>
           {% if entry.url == page.url %}
-            <strong>{{ entry.title }}</strong>
+            <strong aria-current="page">{{ entry.title }}</strong>
           {% else %}
-            <a href="{{ entry.url }}" title="{{ entry.title }}">{{ entry.title }}</a>
+            <a href="{{ entry.url }}">{{ entry.title }}</a>
           {% endif %}
         </li>
         {%- endif %}

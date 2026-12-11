@@ -66,30 +66,33 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"{{ site.url }}/#organization","name":"{{ site.name }}","url":"{{ site.url }}/","logo":"{{ site.url }}/assets/img/logo.svg","email":"mailto:kontakt@whip-leipzig.de"}</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">{{ "Skip to content" if isEnglish else "Zum Inhalt springen" }}</a>
   <header class="container">
-    {%- macro langItem(currentVariant, itemVariant, url, label, itemLang) %}
+    {#- `name` spells out the short visible label for screen readers ("DE" would be read as
+        "D E"); it follows the label, so the accessible name still starts with what's visible. #}
+    {%- macro langItem(currentVariant, itemVariant, url, label, name, itemLang) %}
         <li>
           {% if currentVariant == itemVariant %}
-            <strong aria-current="page" lang="{{ itemLang }}">{{ label }}</strong>
+            <strong aria-current="page" lang="{{ itemLang }}">{{ label }}<span class="visually-hidden">: {{ name }}</span></strong>
           {% else %}
-            <a href="{{ url }}" hreflang="{{ itemLang }}" lang="{{ itemLang }}">{{ label }}</a>
+            <a href="{{ url }}" hreflang="{{ itemLang }}" lang="{{ itemLang }}">{{ label }}<span class="visually-hidden">: {{ name }}</span></a>
           {% endif %}
         </li>
     {%- endmacro %}
     <nav class="lang-nav" aria-label="{{ 'Language' if isEnglish else 'Sprache' }}">
       <ul>
-        {{- langItem(variant, "de", deUrl, "DE", "de") }}
+        {{- langItem(variant, "de", deUrl, "DE", "Deutsch", "de") }}
         <li aria-hidden="true">|</li>
-        {{- langItem(variant, "einfach", einfachUrl, "DE (Einfach)", "de") }}
+        {{- langItem(variant, "einfach", einfachUrl, "DE (Einfach)", "Einfache Sprache", "de") }}
         <li aria-hidden="true">|</li>
-        {{- langItem(variant, "en", enUrl, "EN", "en") }}
+        {{- langItem(variant, "en", enUrl, "EN", "English", "en") }}
       </ul>
     </nav>
     <nav aria-label="Navigation">
       <ul>
         <li>
-          <a id="logo" href="{{ homeUrl }}" title="{{ 'Home' if isEnglish else 'Startseite' }}">
-            <img src="/assets/img/logo.svg" alt="{{ 'Logo of the WHIP Stammtisch' if isEnglish else 'Logo des WHIP Stammtisches' }}" width="128" height="128" fetchpriority="high" />
+          <a id="logo" href="{{ homeUrl }}">
+            <img src="/assets/img/logo.svg" alt="{{ 'WHIP Stammtisch: home' if isEnglish else 'WHIP-Stammtisch: zur Startseite' }}" width="128" height="128" fetchpriority="high" />
           </a>
         </li>
       </ul>
@@ -99,9 +102,9 @@
         {%- if isEinfach or (isEnglish and entryIsEnglish) or ((not isEnglish) and (not entryIsEnglish)) %}
         <li>
           {% if entry.url == page.url %}
-            <strong>{{ entry.title }}</strong>
+            <strong aria-current="page">{{ entry.title }}</strong>
           {% else %}
-            <a href="{{ entry.url }}" title="{{ entry.title }}">{{ entry.title }}</a>
+            <a href="{{ entry.url }}">{{ entry.title }}</a>
           {% endif %}
         </li>
         {%- endif %}

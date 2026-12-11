@@ -7,7 +7,8 @@
   "legallinks": [
     { "url": "/en/contact.html", "title": "Contact" },
     { "url": "/en/privacy.html", "title": "Privacy" },
-    { "url": "/en/imprint.html", "title": "Imprint" }
+    { "url": "/en/imprint.html", "title": "Imprint" },
+    { "url": "/en/accessibility.html", "title": "Accessibility" }
   ],
   "faqOverview": {
     "title": "At a glance",

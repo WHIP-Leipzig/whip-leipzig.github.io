@@ -2,7 +2,7 @@
 {% include "templates/header.njk" %}
   <script type="application/ld+json">{% eventsJsonLd meetings, "en", page.url, site.url %}</script>
 
-  <main class="container">
+  <main id="main" class="container">
     <h1 id="welcome">{{ title }}</h1>
       <p>
         Welcome to the WHIP BDSM community in Leipzig! Glad you’re here.<br/>
@@ -15,7 +15,7 @@
         Here you can learn more about our <a href="/en/concept.html">concept</a>, our <a href="/en/principles.html">principles</a> and pretty much everything else in the <a href="/en/faq.html">FAQ</a>.
       </p>
     {{content | safe}}
-    <aside>
+    <aside aria-label="Language note">
       <strong>Please note:</strong> Our community is primarily German-speaking and we don’t offer English-only meetups at the moment. That said, quite a few of our members enjoy speaking English and we’d be happy to welcome you even if you don’t speak German at all!
     </aside>
     <h2>Upcoming dates</h2>
@@ -42,10 +42,10 @@
     {% endif %}
     <section class="cta">
       <p><strong>Want to come by?</strong> Lovely! Please take a quick look at how to get in touch with us first. That makes getting started easy.</p>
-      <a href="/en/faq.html#how-do-i-reach-the-organizers-how-can-i-contact-you" role="button" class="outline">How to get in touch</a>
+      <a href="/en/faq.html#how-do-i-reach-the-organizers-how-can-i-contact-you" class="cta-link">How to get in touch</a>
     </section>
-    <aside>
-      <h3>Tips:</h3>
+    <aside aria-labelledby="tips">
+      <h3 id="tips">Tips:</h3>
       <ul>
         <li>Is something not okay for you? <a href="/en/faq.html#what-if-someone-crosses-my-boundaries">Here's what you can do.</a></li>
         <li>With <a href="/{{ calendar.permalink }}">our calendar subscription</a> you'll always know about new dates. You can also add <code>{{ site.url }}/{{ calendar.permalink }}</code> to the calendar of your choice.</li>

@@ -1,5 +1,47 @@
 h1, h2, h3, h4, h5, h6 {
   font-family: 'Permanent Marker';
+  // Long German compounds ("Selbstverpflichtung") otherwise break mid-word without a hyphen
+  // at 320px; hyphenation follows the page's lang attribute.
+  hyphens: auto;
+}
+
+// Focus ring: Pico's default is a half-transparent glow (under 2:1 against the background), which
+// fails WCAG 1.4.11's 3:1 for focus indicators. A solid ring in the primary colour clears it in
+// both light and dark mode.
+:focus-visible,
+:where(a, button, [role="button"]):focus-visible {
+  outline: 0.125rem solid var(--pico-primary);
+  outline-offset: 0.125rem;
+  box-shadow: none;
+}
+
+// Visible only to screen readers, e.g. the full language names behind "DE"/"EN" in the switcher.
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+// "Skip to content": the first focusable element on every page, shown only while focused.
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: var(--pico-border-radius);
+  background: var(--pico-background-color);
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+  }
 }
 
 #logo {
@@ -12,13 +54,17 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 aside {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   margin-bottom: 1rem;
   color: var(--text-secondary);
 }
 
 footer {
   justify-items: center;
+
+  nav ul {
+    justify-content: center;
+  }
 }
 
 .lang-nav {
@@ -45,17 +91,22 @@ header.container > nav {
   margin-bottom: 0;
 }
 
-// Main nav links wrap onto a second line rather than overflowing the viewport on narrow screens
-// (e.g. "Fragen und Antworten" on the einfache-Sprache pages at 320–375 px).
-header.container > nav:not(.lang-nav) > ul:last-child {
+// Main nav and footer links wrap onto a second line rather than overflowing the viewport on
+// narrow screens (e.g. "Fragen und Antworten" in the einfache-Sprache nav, or the four footer
+// links, at 320–375 px).
+header.container > nav:not(.lang-nav) > ul:last-child,
+footer nav ul {
   flex-wrap: wrap;
-  justify-content: flex-end;
   min-width: 0;
 
   a,
   strong {
     white-space: nowrap;
   }
+}
+
+header.container > nav:not(.lang-nav) > ul:last-child {
+  justify-content: flex-end;
 }
 
 aside li {
@@ -79,7 +130,7 @@ aside li {
 }
 
 .faq-overview {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 
   h2 {
     font-size: 1rem;
@@ -101,9 +152,11 @@ aside li {
     padding: 0;
   }
 
+  // Enough gap that adjacent links stay 24px apart (WCAG 2.5.8 target spacing), even on narrow
+  // screens where every label fits on one line.
   li {
     list-style: none;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.4rem;
   }
 
   a {
@@ -134,9 +187,19 @@ aside li {
     margin: 0;
   }
 
-  [role="button"] {
+  // Looks like an outline button but stays a plain link: role="button" would announce a button
+  // that the space key doesn't activate (WCAG 4.1.2).
+  .cta-link {
+    display: inline-block;
     font-size: 0.9rem;
     padding: 0.5rem 1rem;
+    border: var(--pico-border-width) solid var(--pico-primary);
+    border-radius: var(--pico-border-radius);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--pico-primary-hover);
+    }
   }
 }
 

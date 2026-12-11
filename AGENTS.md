@@ -23,8 +23,12 @@ must stay in sync, as must `node-version` in `.github/workflows/main.yml` and th
 instructions in the README.
 
 Before any commit that touches templates/data/config: `npm run build` must run without errors
-and produce all expected pages under `_site/` (currently 27 files: DE, einfache-Sprache and EN
+and produce all expected pages under `_site/` (currently 30 files: DE, einfache-Sprache and EN
 pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
+
+If an edit to a Sass partial (`_src/assets/css/_*.scss`) doesn't show up in
+`_site/assets/css/app.css` on an incremental rebuild, `touch _src/assets/css/app.scss` and build
+again — the Sass plugin has been seen to skip recompiling when only a partial changed.
 
 ## Structure worth knowing
 
@@ -73,7 +77,7 @@ pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
   daily `schedule` trigger in `.github/workflows/main.yml` makes sure that build happens. The
   iCal feed keeps all entries.
 
-## Legal pages (privacy policy, imprint) — handle with care
+## Legal pages (privacy policy, imprint, accessibility statement) — handle with care
 
 `_src/datenschutz.md` and `_src/en/privacy.md` (likewise `impressum.md`/`en/imprint.md`) are
 fully independent files, not a translation generated from one source. These have already drifted
@@ -82,6 +86,14 @@ factual change** (host, data controller, address, legal basis) must be carried o
 language versions. When unsure what's actually current (e.g. the real hosting provider), treat
 the deployment workflow (`.github/workflows/main.yml`) as the source of truth rather than
 guessing.
+
+The accessibility statement (`_src/barrierefreiheit.md` / `_src/en/accessibility.md`) follows the
+same rule. It claims full WCAG 2.2 AA conformance as a **voluntary** commitment (the site is, in
+the maintainers' assessment, outside the BFSG's scope — don't reword that into a legal
+obligation) and names the date of the last review. A change that touches accessibility (markup,
+colours, focus, new content types) means either keeping that claim true or listing the gap there,
+and a fresh review means updating the date — in both languages. Like the other legal pages it
+has no einfache-Sprache version.
 
 ## Content Security Policy
 

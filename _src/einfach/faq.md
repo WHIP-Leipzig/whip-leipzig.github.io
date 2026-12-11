@@ -9,7 +9,7 @@ standard German FAQ (/faq.html): links and the overview work the same in both.{%
 
 <h2 id="wofuer-steht-whip">Was bedeutet WHIP?</h2>
 
-WHIP ist eine Abkürzung aus dem Englischen. Sie steht für „Welcome Home Innocent Pervs“. Auf Deutsch heißt das ungefähr: „Willkommen zu Hause, harmlose Perverse“.
+WHIP ist eine Abkürzung aus dem Englischen. Sie steht für „<span lang="en">Welcome Home Innocent Pervs</span>“. Auf Deutsch heißt das ungefähr: „Willkommen zu Hause, harmlose Perverse“.
 
 <h2 id="an-wen-richtet-sich-der-stammtisch-gibt-es-eine-altersbegrenzung">Für wen ist der Stammtisch? Gibt es eine Alters-Grenze?</h2>
 

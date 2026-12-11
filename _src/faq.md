@@ -8,7 +8,7 @@ Diese Seite gibt es auch in [einfacher Sprache](/einfach/faq.html).
 {% faqOverview %}
 
 ## Wofür steht WHIP?
-Der Stammtischname ist ein Akronym und steht in seiner Gesamtform für "Welcome Home Innocent Pervs".
+Der Stammtischname ist ein Akronym und steht in seiner Gesamtform für <span lang="en">"Welcome Home Innocent Pervs"</span>.
 
 ## An wen richtet sich der Stammtisch? Gibt es eine Altersbegrenzung?
 Diese Frage ist in unserem [Konzept](/konzept.html) beantwortet.
