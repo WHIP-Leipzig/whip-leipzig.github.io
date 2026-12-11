@@ -78,7 +78,7 @@ Markdown-Dateien, es gibt keine automatische Übersetzung.
 Unter `_src/einfach/` liegen die Inhaltsseiten zusätzlich in einfacher Sprache nach DIN 8581-1,
 erreichbar unter `/einfach/` mit denselben Slugs wie die deutschen Seiten. Datenschutz und
 Impressum gibt es dort bewusst nicht, verlinkt werden die normalen deutschen Fassungen. Der
-Sprachumschalter zeigt `DE | Einfache Sprache | EN`; fehlt einer Seite die einfache Fassung,
+Sprachumschalter zeigt `DE | DE (Einfach) | EN`; fehlt einer Seite die einfache Fassung,
 führt der Link auf `/einfach/`.
 
 Die URL der jeweils anderen Sprachversion für den Sprachumschalter im Header wird über den
