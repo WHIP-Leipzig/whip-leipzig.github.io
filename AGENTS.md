@@ -82,7 +82,8 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
 - `_src/_data/meetingRules.json` is read by the admin backend (separate repo `whip-admin`), not by
   the site: it holds the regular schedule ("1st Friday = Stammtisch, 2nd Tuesday = Play-WHIP")
   the backend uses to suggest upcoming meetings. `weekday` is an English lowercase day name,
-  `week` the n-th occurrence in the month. The admin also commits `meetings.json` changes to
+  `week` the n-th occurrence in the month, `suggestMonths` how many months ahead the backend
+  suggests (default 3, at most 24). The admin also commits `meetings.json` changes to
   this repo as "WHIP Backend <backend@whip-leipzig.de>" — keep the file's shape (array of
   `{type, date, topic}`) stable, since the admin validates and rewrites it.
 
