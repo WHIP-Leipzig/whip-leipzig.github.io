@@ -45,6 +45,13 @@ Ein Produktions-Build (Ausgabe landet in `_site/`):
 npm run build
 ```
 
+Barrierefreiheits-Tests (WCAG 2.2 AA, mit Playwright in Firefox) laufen mit:
+
+```bash
+npx playwright install firefox   # einmalig
+npm test                         # baut die Seite und testet alle Seiten aus der Sitemap
+```
+
 Die [Makefile](Makefile) bietet dieselben Schritte als Kurzbefehle: `make dev`, `make setup`,
 `make build`, `make reset` (Dependencies neu installieren).
 
@@ -103,7 +110,8 @@ Datum, optionales Thema). Daraus entstehen automatisch:
 ## Deployment
 
 Jeder Push auf `main` löst [.github/workflows/main.yml](.github/workflows/main.yml) aus: Build
-mit Eleventy, Veröffentlichung über GitHub Pages. Eine Staging-Umgebung gibt es nicht, `main`
+mit Eleventy, Barrierefreiheits-Tests, Veröffentlichung über GitHub Pages. Schlägt ein Test fehl,
+wird nicht veröffentlicht. Pull Requests durchlaufen Build und Tests, ohne zu veröffentlichen. Eine Staging-Umgebung gibt es nicht, `main`
 ist production.
 
 ## Mitwirken

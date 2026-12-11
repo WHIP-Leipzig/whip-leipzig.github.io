@@ -15,15 +15,18 @@ Pages. No backend, no build step beyond Eleventy + Sass, no client-side JavaScri
 npm ci             # install dependencies (not npm install, see package-lock.json)
 npm start          # dev server with live reload
 npm run build      # production build into _site/
-npm audit          # there are no automated tests — a clean build + npm audit is the check
+npm test           # build + WCAG 2.2 AA tests in Firefox (tests/a11y.spec.js)
+npm audit
 ```
+
+First run of the tests on a machine: `npx playwright install firefox`.
 
 The Node version is pinned in [.nvmrc](.nvmrc) and `package.json#engines` (currently 26+). Both
 must stay in sync, as must `node-version` in `.github/workflows/main.yml` and the install
 instructions in the README.
 
-Before any commit that touches templates/data/config: `npm run build` must run without errors
-and produce all expected pages under `_site/` (currently 30 files: DE, einfache-Sprache and EN
+Before any commit that touches templates/data/config/styles: `npm test` must pass, and the
+build must produce all expected pages under `_site/` (currently 30 files: DE, einfache-Sprache and EN
 pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
 
 If an edit to a Sass partial (`_src/assets/css/_*.scss`) doesn't show up in
@@ -88,12 +91,25 @@ the deployment workflow (`.github/workflows/main.yml`) as the source of truth ra
 guessing.
 
 The accessibility statement (`_src/barrierefreiheit.md` / `_src/en/accessibility.md`) follows the
-same rule. It claims full WCAG 2.2 AA conformance as a **voluntary** commitment (the site is, in
+same rule. It claims full WCAG 2.2 AA conformance (backed by `tests/a11y.spec.js`) as a
+**voluntary** commitment (the site is, in
 the maintainers' assessment, outside the BFSG's scope — don't reword that into a legal
 obligation) and names the date of the last review. A change that touches accessibility (markup,
 colours, focus, new content types) means either keeping that claim true or listing the gap there,
 and a fresh review means updating the date — in both languages. Like the other legal pages it
 has no einfache-Sprache version.
+
+## Accessibility tests
+
+`tests/a11y.spec.js` runs against the built `_site/` (served by the dependency-free
+`tests/serve.js`) and takes its page list from `_site/sitemap.xml`, so a new page is tested
+without registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus best practices
+(light and dark mode), and the checks axe can't make — focus ring ≥ 3:1 on every Tab stop, no
+overflow at 320px or under WCAG text-spacing overrides, skip link first, no `a[role="button"]`,
+and 24px target spacing in the FAQ overview. CI runs them before upload, so a failure blocks the
+deploy (the daily scheduled run included). Each check was confirmed to fail on a deliberately
+broken build — if a test is red, fix the site, don't loosen the test. Not covered automatically:
+whether foreign-language phrases carry `lang` (e.g. `<span lang="en">`) — check that by hand.
 
 ## Content Security Policy
 
