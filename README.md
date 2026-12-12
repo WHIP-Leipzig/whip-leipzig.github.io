@@ -59,7 +59,7 @@ Die [Makefile](Makefile) bietet dieselben Schritte als Kurzbefehle: `make dev`, 
 
 ```
 _src/
-├── _data/                ← globale Daten: Navigation, Termine, Kalender-Metadaten, Slug-Mapping
+├── _data/                ← globale Daten: Navigation, Termine, FAQ (alle drei Fassungen), Kalender-Metadaten, Slug-Mapping
 ├── _includes/
 │   ├── base.njk            ← Standard-Layout für Textseiten (Titel + Markdown-Inhalt)
 │   ├── start-de.njk          ← Layout der deutschen Startseite, inkl. Terminliste
@@ -80,7 +80,9 @@ _src/
 ## Mehrsprachigkeit
 
 Deutsch liegt direkt unter `_src/`, Englisch unter `_src/en/`. Beides sind unabhängige
-Markdown-Dateien, es gibt keine automatische Übersetzung.
+Markdown-Dateien, es gibt keine automatische Übersetzung. Ausnahme ist die FAQ: Sie steht in
+allen drei Fassungen in [_src/_data/faq.json](_src/_data/faq.json), die auch das Admin-Backend
+bearbeitet.
 
 Unter `_src/einfach/` liegen die Inhaltsseiten zusätzlich in einfacher Sprache nach DIN 8581-1,
 erreichbar unter `/einfach/` mit denselben Slugs wie die deutschen Seiten. Datenschutz und

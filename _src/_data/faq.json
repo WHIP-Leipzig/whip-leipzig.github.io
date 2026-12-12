@@ -1,0 +1,501 @@
+{
+  "overviewTitle": {
+    "de": "Auf einen Blick",
+    "einfach": "Alle Fragen auf einen Blick",
+    "en": "At a glance"
+  },
+  "groups": [
+    {
+      "title": {
+        "de": "Über uns",
+        "einfach": "Über uns",
+        "en": "About us"
+      },
+      "questions": [
+        {
+          "id": "wofuer-steht-whip",
+          "enId": "what-does-whip-stand-for",
+          "de": {
+            "label": "Wofür steht WHIP?",
+            "question": "Wofür steht WHIP?",
+            "answer": "Der Stammtischname ist ein Akronym und steht in seiner Gesamtform für <span lang=\"en\">\"Welcome Home Innocent Pervs\"</span>."
+          },
+          "einfach": {
+            "label": "Was bedeutet WHIP?",
+            "question": "Was bedeutet WHIP?",
+            "answer": "WHIP ist eine Abkürzung aus dem Englischen. Sie steht für „<span lang=\"en\">Welcome Home Innocent Pervs</span>“. Auf Deutsch heißt das ungefähr: „Willkommen zu Hause, harmlose Perverse“."
+          },
+          "en": {
+            "label": "What does WHIP stand for?",
+            "question": "What does WHIP stand for?",
+            "answer": "The meetup's name is an acronym and stands for \"Welcome Home Innocent Pervs\"."
+          }
+        },
+        {
+          "id": "an-wen-richtet-sich-der-stammtisch-gibt-es-eine-altersbegrenzung",
+          "enId": "who-is-the-meetup-aimed-at-is-there-an-age-limit",
+          "de": {
+            "label": "Für wen?",
+            "question": "An wen richtet sich der Stammtisch? Gibt es eine Altersbegrenzung?",
+            "answer": "Diese Frage ist in unserem [Konzept](/konzept.html) beantwortet."
+          },
+          "einfach": {
+            "label": "Für wen ist der Stammtisch?",
+            "question": "Für wen ist der Stammtisch? Gibt es eine Alters-Grenze?",
+            "answer": "Der Stammtisch ist für Menschen bis ungefähr 40 Jahre. Mehr dazu steht in unserem [Konzept](/einfach/konzept.html)."
+          },
+          "en": {
+            "label": "Who is it for?",
+            "question": "Who is the meetup aimed at? Is there an age limit?",
+            "answer": "This question is answered in our [Concept](/en/concept.html)."
+          }
+        },
+        {
+          "id": "passe-ich-zu-euch",
+          "enId": "will-i-fit-in",
+          "de": {
+            "label": "Passe ich zu euch?",
+            "question": "Passe ich zu euch?",
+            "answer": "Wenn du dich in unserem [Konzept](/konzept.html) wiederfindest: sehr wahrscheinlich! Du musst keine Erfahrung mitbringen und nichts über dich festlegen. Viele kommen erst mal aus Neugier. Neigungen bewerten wir nicht, uns ist nur wichtig, dass alles im Konsens passiert."
+          },
+          "einfach": {
+            "label": "Passe ich zu euch?",
+            "question": "Passe ich zu euch?",
+            "answer": "Lies unser [Konzept](/einfach/konzept.html). Findest du dich darin wieder? Dann passt du sehr wahrscheinlich zu uns!\n\nDu brauchst keine Erfahrung mit BDSM. Du musst dich auch nicht festlegen. Viele kommen am Anfang nur aus Neugier. Wir bewerten deine Vorlieben nicht. Wichtig ist uns nur: Alles passiert im Konsens. Das heißt: Alle stimmen zu."
+          },
+          "en": {
+            "label": "Will I fit in?",
+            "question": "Will I fit in?",
+            "answer": "If you see yourself in our [concept](/en/concept.html): very likely! You don't need any experience and you don't have to define yourself. Many people come just out of curiosity at first. We don't judge anyone's kinks. All that matters to us is that everything happens with consent."
+          }
+        },
+        {
+          "id": "kann-ich-bei-euch-eine-partnerperson-finden",
+          "enId": "can-i-find-a-partner-with-you",
+          "de": {
+            "label": "Partnersuche?",
+            "question": "Kann ich bei euch eine Partnerperson finden?",
+            "answer": "**Unsere Community ist keine Partnerbörse oder Kontaktvermittlung.**<br/>\nWir legen einen sehr großen Fokus darauf, einen Safer Space für alle Anwesenden zu schaffen. Darunter verstehen wir einen Ort, an dem sich Leute austauschen können, ohne befürchten zu müssen, dass es zu intensiv oder unangenehm wird."
+          },
+          "einfach": {
+            "label": "Partnerperson finden?",
+            "question": "Kann ich bei euch eine Partnerperson finden?",
+            "answer": "**Nein. Wir sind keine Partner-Börse. Wir vermitteln keine Kontakte.**\n\nUns ist ein Safer Space sehr wichtig. Ein Safer Space ist ein geschützter Ort. Hier können alle offen reden. Niemand muss Angst haben, dass es zu viel oder unangenehm wird."
+          },
+          "en": {
+            "label": "Finding a partner?",
+            "question": "Can I find a partner with you?",
+            "answer": "**Our community is not a matchmaking service or partner exchange.**<br/>\nWe place a very strong focus on creating a Safer Space for all attendees. By this, we understand a place where people can exchange ideas and socialize without having to fear that it becomes too intense or uncomfortable."
+          }
+        },
+        {
+          "id": "ich-bin-schon-etwas-aelter-was-kann-ich-tun",
+          "enId": "i-am-a-bit-older-what-can-i-do",
+          "de": {
+            "label": "Schon etwas älter?",
+            "question": "Ich bin schon etwas älter, was kann ich tun?",
+            "answer": "Wir haben in Leipzig noch die lieben Menschys vom [SMiLE (SM in Leipzig)](https://www.smile-leipzig.de/), die auch regelmäßige Treffen organisieren."
+          },
+          "einfach": {
+            "label": "Älter als 40?",
+            "question": "Ich bin schon etwas älter. Was kann ich tun?",
+            "answer": "In Leipzig gibt es noch eine andere Gruppe: [SMiLE](https://www.smile-leipzig.de/). SMiLE steht für „SM in Leipzig“. Diese Gruppe hat auch regelmäßige Treffen."
+          },
+          "en": {
+            "label": "A bit older?",
+            "question": "I am a bit older, what can I do?",
+            "answer": "In Leipzig, we have the lovely people from [SMiLE (SM in Leipzig)](https://www.smile-leipzig.de/), who also organize regular meetups."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Sicherheit & Vertrauen",
+        "einfach": "Sicherheit und Vertrauen",
+        "en": "Safety & trust"
+      },
+      "questions": [
+        {
+          "id": "was-sind-eure-regeln",
+          "enId": "what-are-your-rules",
+          "de": {
+            "label": "Regeln",
+            "question": "Was sind eure Regeln?",
+            "answer": "Wir haben keine Regeln, aber haben uns selbst [Prinzipien](/prinzipien.html) gegeben."
+          },
+          "einfach": {
+            "label": "Regeln",
+            "question": "Was sind eure Regeln?",
+            "answer": "Wir haben keine Regeln. Aber wir haben uns [Prinzipien](/einfach/prinzipien.html) gegeben. Das sind Grundsätze dafür, wie wir miteinander umgehen."
+          },
+          "en": {
+            "label": "Rules",
+            "question": "What are your rules?",
+            "answer": "We have no rules, but we have given ourselves [Principles](/en/principles.html)."
+          }
+        },
+        {
+          "id": "was-mache-ich-wenn-jemand-meine-grenzen-ueberschreitet",
+          "enId": "what-if-someone-crosses-my-boundaries",
+          "de": {
+            "label": "Grenzen überschritten",
+            "question": "Was mache ich, wenn jemand meine Grenzen überschreitet?",
+            "answer": "Sprich uns bitte jederzeit an, ob vor Ort oder danach. Vor Ort erkennst du die Orga an unseren Badges, außerdem sind wir in der Telegramgruppe und in der Lounge markiert. Nach dem Treffen erreichst du uns per [E-Mail](mailto:kontakt@whip-leipzig.de) oder per Direktnachricht auf Telegram.\n\nDas gilt genauso, wenn du so ein Verhalten bei anderen beobachtest. Uns als Orga ist es sehr wichtig, dass wir uns solidarisch an deine Seite stellen. Menschen, die nicht akzeptieren, dass Konsens nur besteht, wenn er freiwillig, widerrufbar, informiert, enthusiastisch und spezifisch ist, haben in unserer Community keinen Platz."
+          },
+          "einfach": {
+            "label": "Grenzen nicht beachtet",
+            "question": "Jemand hat meine Grenzen nicht beachtet. Was kann ich tun?",
+            "answer": "Sprich uns bitte an. Das geht jederzeit, beim Treffen und auch danach.\n\n- **Beim Treffen:** Die Orga trägt Anstecker. Daran erkennst du uns. In der Telegram-Gruppe und in der Lounge sind wir auch markiert.\n- **Nach dem Treffen:** Schreib uns eine [E-Mail](mailto:kontakt@whip-leipzig.de). Oder schick uns eine Nachricht auf Telegram.\n\nVielleicht siehst du so ein Verhalten bei anderen Menschen. Dann sprich uns bitte auch an.\n\nWir als Orga stehen an deiner Seite. Das ist uns sehr wichtig.\n\nKonsens gibt es nur, wenn die Zustimmung so ist:\n- **freiwillig:** Niemand wird gedrängt.\n- **widerrufbar:** Man kann jederzeit Nein sagen.\n- **informiert:** Alle wissen, worum es geht.\n- **begeistert:** Alle wollen es wirklich.\n- **genau:** Die Zustimmung gilt nur für eine bestimmte Sache.\n\nManche Menschen akzeptieren das nicht. Für sie ist bei uns kein Platz."
+          },
+          "en": {
+            "label": "Boundaries crossed",
+            "question": "What if someone crosses my boundaries?",
+            "answer": "Please talk to us anytime, whether on site or afterwards. On site, you can recognize the organizers by our badges. We're also marked in the Telegram group and in the Lounge. After the meetup, you can reach us by [email](mailto:kontakt@whip-leipzig.de) or via direct message on Telegram.\n\nThe same goes if you observe this kind of behavior towards others. As the organizers, it matters deeply to us that we stand with you in solidarity. People who refuse to accept that consent only exists when it is freely given, reversible, informed, enthusiastic and specific have no place in our community."
+          }
+        },
+        {
+          "id": "bleibt-was-ich-erzaehle-unter-uns",
+          "enId": "will-what-i-share-stay-between-us",
+          "de": {
+            "label": "Bleibt es unter uns?",
+            "question": "Bleibt, was ich erzähle, unter uns?",
+            "answer": "Beim Stammtisch teilen Menschen oft sehr Persönliches. Wir vertrauen darauf, dass alle sorgsam damit umgehen: Was jemand erzählt und wer da war, bleibt bei uns. Aus demselben Grund gibt es bei uns auch [keine Fotos oder Videos](#sind-fotos-videos-erlaubt)."
+          },
+          "einfach": {
+            "label": "Bleibt es unter uns?",
+            "question": "Bleibt unter uns, was ich erzähle?",
+            "answer": "Beim Stammtisch erzählen Menschen oft sehr Persönliches. Wir vertrauen darauf, dass alle sorgsam damit umgehen. Was jemand erzählt, bleibt bei uns. Auch wer beim Treffen war, bleibt bei uns. Deshalb gibt es bei uns auch [keine Fotos und keine Videos](#sind-fotos-videos-erlaubt)."
+          },
+          "en": {
+            "label": "Will it stay between us?",
+            "question": "Will what I share stay between us?",
+            "answer": "At the meetup, people often share very personal things. We trust everyone to handle that with care: what someone shares and who was there stays with us. For the same reason, there are [no photos or videos](#are-photos-videos-allowed) at our meetups."
+          }
+        },
+        {
+          "id": "was-ist-kooperative-kommunikation",
+          "enId": "what-is-cooperative-communication",
+          "de": {
+            "label": "Kooperative Kommunikation",
+            "question": "Was ist kooperative Kommunikation?",
+            "answer": "Gemeint ist eine Art zu sprechen, die auf der [Gewaltfreien Kommunikation](https://de.wikipedia.org/wiki/Gewaltfreie_Kommunikation) nach Marshall B. Rosenberg aufbaut: ohne Vorwürfe beschreiben, was man beobachtet hat, wie es einem damit geht, was man braucht und worum man bittet."
+          },
+          "einfach": {
+            "label": "Kooperative Kommunikation",
+            "question": "Was ist kooperative Kommunikation?",
+            "answer": "Das ist eine Art zu sprechen. Dabei machst du anderen keine Vorwürfe. Stattdessen sagst du 4 Dinge:\n1. was du beobachtet hast\n2. wie du dich damit fühlst\n3. was du brauchst\n4. worum du bittest\n\nDie Idee stammt aus der [Gewaltfreien Kommunikation](https://de.wikipedia.org/wiki/Gewaltfreie_Kommunikation). Diese hat Marshall B. Rosenberg entwickelt."
+          },
+          "en": {
+            "label": "Cooperative communication",
+            "question": "What is cooperative communication?",
+            "answer": "It's a way of talking based on Marshall B. Rosenberg's [Nonviolent Communication](https://en.wikipedia.org/wiki/Nonviolent_Communication): describing without blame what you observed, how you feel about it, what you need and what you're asking for."
+          }
+        },
+        {
+          "id": "sind-fotos-videos-erlaubt",
+          "enId": "are-photos-videos-allowed",
+          "de": {
+            "label": "Fotos/Videos",
+            "question": "Sind Fotos/Videos erlaubt?",
+            "answer": "Im Sinne des Safer Spaces ist es untersagt, Fotos oder Videos von anderen Personen anzufertigen."
+          },
+          "einfach": {
+            "label": "Fotos und Videos",
+            "question": "Darf ich Fotos und Videos machen?",
+            "answer": "Nein. Du darfst keine Fotos und keine Videos von anderen Menschen machen. So schützen wir unseren Safer Space."
+          },
+          "en": {
+            "label": "Photos/videos",
+            "question": "Are photos/videos allowed?",
+            "answer": "In the spirit of the Safer Space, it is forbidden to take photos or videos of other people."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Die Treffen",
+        "einfach": "Die Treffen",
+        "en": "The meetups"
+      },
+      "questions": [
+        {
+          "id": "was-fuer-treffen-gibt-es-beim-whip",
+          "enId": "what-kinds-of-meetups-are-there-at-whip",
+          "de": {
+            "label": "Welche Treffen?",
+            "question": "Was für Treffen gibt es beim WHIP?",
+            "answer": "Aktuell gibt es den **WHIP-Stammtisch**, bei dem wir in gemütlicher Runde ohne Spielen zusammenkommen, sowie den **Play-WHIP**, bei dem wir in geschlossener Gesellschaft auch etwas spielen können."
+          },
+          "einfach": {
+            "label": "Welche Treffen?",
+            "question": "Welche Treffen gibt es beim WHIP?",
+            "answer": "Zurzeit gibt es 2 Arten von Treffen:\n- **WHIP-Stammtisch:** Wir sitzen gemütlich zusammen und reden. Hier spielen wir nicht.\n- **Play-WHIP:** Hier sind wir ganz unter uns. Hier dürfen wir auch spielen.\n\n[Was „spielen“ bei uns heißt, steht weiter unten.](#ist-spielen-erlaubt)"
+          },
+          "en": {
+            "label": "Which meetups?",
+            "question": "What kinds of meetups are there at WHIP?",
+            "answer": "Currently, there is the **WHIP meetup**, where we get together in a cozy circle without playing, and the **Play-WHIP**, where we can also play a little in a private setting."
+          }
+        },
+        {
+          "id": "wie-haeufig-findet-der-stammtisch-statt",
+          "enId": "how-often-does-the-meetup-take-place",
+          "de": {
+            "label": "Wie oft?",
+            "question": "Wie häufig findet der Stammtisch statt?",
+            "answer": "Jedes unserer Treffen findet aktuell mindestens einmal im Monat statt."
+          },
+          "einfach": {
+            "label": "Wie oft?",
+            "question": "Wie oft gibt es Treffen?",
+            "answer": "Jede Art von Treffen gibt es zurzeit mindestens 1 Mal im Monat. Die nächsten Termine stehen auf unserer [Startseite](/einfach/)."
+          },
+          "en": {
+            "label": "How often?",
+            "question": "How often does the meetup take place?",
+            "answer": "Each of our meetings currently takes place at least once a month."
+          }
+        },
+        {
+          "id": "wann-geht-es-los",
+          "enId": "what-time-does-it-start",
+          "de": {
+            "label": "Uhrzeit",
+            "question": "Wann geht es los?",
+            "answer": "Unsere Treffen beginnen um {start} Uhr und gehen bis etwa {end} Uhr. Bist du zum ersten Mal dabei, komm gern schon um {newcomerStart} Uhr zur [Runde für neue Leute](#kann-ich-auch-kommen-wenn-ich-noch-nie-auf-einem-stammtisch-war). Wo wir uns treffen, erfährst du, nachdem du dich bei uns [gemeldet](#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen) hast."
+          },
+          "einfach": {
+            "label": "Uhrzeit",
+            "question": "Wann geht es los?",
+            "answer": "Unsere Treffen beginnen um {start} Uhr. Sie gehen bis ungefähr {end} Uhr.\n\nBist du zum ersten Mal dabei? Dann komm gern schon um {newcomerStart} Uhr. Dann beginnt die [Runde für neue Leute](#kann-ich-auch-kommen-wenn-ich-noch-nie-auf-einem-stammtisch-war).\n\nWo wir uns treffen, erfährst du erst später. Zuerst musst du dich bei uns [melden](#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen)."
+          },
+          "en": {
+            "label": "What time?",
+            "question": "What time does it start?",
+            "answer": "Our meetups start at {start} and go until about {end}. If it's your first time, feel free to come at {newcomerStart} for the [round for new people](#can-i-come-if-i-ve-never-been-to-a-meetup-before). You'll find out where we meet once you've [gotten in touch](#how-do-i-reach-the-organizers-how-can-i-contact-you) with us."
+          }
+        },
+        {
+          "id": "kann-ich-auch-kommen-wenn-ich-noch-nie-auf-einem-stammtisch-war",
+          "enId": "can-i-come-if-i-ve-never-been-to-a-meetup-before",
+          "de": {
+            "label": "Zum ersten Mal dabei",
+            "question": "Kann ich auch kommen, wenn ich noch nie auf einem Stammtisch war?",
+            "answer": "Natürlich! Es gibt immer eine Runde für neue Leute, die {newcomerLead} Minuten vor dem offiziellen Beginn stattfindet. Dabei erklären die Organisierenden den Stammtisch, die [Prinzipien](/prinzipien.html) und auch ein paar allgemeine Informationen. So können schonmal die Organisierenden kennengelernt und offene Fragen besprochen werden. Dazu habt ihr so auch die Möglichkeit, nicht direkt in einer großen, bestehenden Runde anzukommen. Wir erhoffen uns, dass das das Ankommen bei uns etwas erleichtert."
+          },
+          "einfach": {
+            "label": "Zum ersten Mal dabei",
+            "question": "Kann ich kommen, wenn ich noch nie bei einem Stammtisch war?",
+            "answer": "Natürlich! Für neue Leute gibt es immer eine eigene Runde. Sie beginnt {newcomerLead} Minuten vor dem eigentlichen Treffen. In dieser Runde:\n- erklärt dir die Orga den Stammtisch.\n- erklärt dir die Orga unsere [Prinzipien](/einfach/prinzipien.html).\n- bekommst du ein paar allgemeine Infos.\n- lernst du die Orga kennen.\n- kannst du deine Fragen stellen.\n\nSo musst du nicht gleich in eine große Gruppe kommen. Wir hoffen: So fällt dir der Anfang bei uns leichter."
+          },
+          "en": {
+            "label": "Your first time",
+            "question": "Can I come if I've never been to a meetup before?",
+            "answer": "Of course! There is always a round for new people that takes place {newcomerLead} minutes before the official start. During this time, the organizers explain the meetup, the [Principles](/en/principles.html) and some general information. This lets you get to know the organizers and talk through open questions beforehand. It also means you don't have to walk straight into a large, established group. We hope this makes arriving at our events a little easier for you."
+          }
+        },
+        {
+          "id": "ist-spielen-erlaubt",
+          "enId": "is-playing-allowed",
+          "de": {
+            "label": "Spielen",
+            "question": "Ist \"Spielen\" erlaubt?",
+            "answer": "### WHIP-Stammtisch\nBei unserem regulären Stammtisch sollte Spielen, d.h. das Ausleben von BDSM-Praktiken, vermieden werden. Wir haben hier die Location zwar für uns, dennoch steht hier der Austausch im Mittelpunkt. Neuen Leuten soll so ein möglichst niederschwelliger und einfacher Zugang ermöglicht werden.\n\n### Play-WHIP\nHier haben wir die Location auch ganz für uns - Spielen ist erlaubt aber keine Pflicht.\nIhr solltet aber fein damit sein, dass um euch herum gespielt werden könnte. Allerdings besteht keine Erwartung oder sogar Pflicht, dass die anwesenden Menschys überhaupt spielen. [Unsere Prinzipien](/prinzipien.html) stehen dabei nach wie vor unberührt an oberster Stelle. Die einzige Hoffnung ist, dass wir eine wundervolle Zeit zusammen haben.\n\nWenn ihr spielt, achtet bitte auf eure Umgebung und lasst uns gemeinsam herantasten, was für die Location vertretbar ist. Das Limit der Location ist bisher, dass es bei nicht sexuellem Spielen bleibt, Genitalien also auch eingepackt bleiben. \n\n#### Wichtig!\nDie Location ist aus sicherheitstechnischen Gründen während unserer Veranstaltung videoüberwacht. Die Aufnahmen werden nach 48h automatisch gelöscht und dienen lediglich der Absicherung des Barpersonals, falls es zu irgendwelchen Vorfällen käme."
+          },
+          "einfach": {
+            "label": "Spielen",
+            "question": "Darf man bei euch spielen?",
+            "answer": "„Spielen“ heißt bei uns: BDSM wirklich machen, nicht nur darüber reden.\n\n### WHIP-Stammtisch\nBeim WHIP-Stammtisch spielen wir bitte nicht. Wir haben den Ort zwar für uns allein. Aber hier geht es vor allem ums Reden. So fällt neuen Leuten der Einstieg leichter.\n\n### Play-WHIP\nAuch hier haben wir den Ort für uns allein. Hier darfst du spielen. Du musst aber nicht. Niemand erwartet, dass du spielst.\n\nDu solltest aber damit einverstanden sein: Um dich herum spielen vielleicht andere Menschen.\n\nUnsere [Prinzipien](/einfach/prinzipien.html) gelten auch hier. Sie sind immer das Wichtigste. Wir hoffen einfach auf eine schöne Zeit zusammen.\n\nAchte beim Spielen bitte auf die Menschen um dich herum. Wir finden zusammen heraus, was an diesem Ort möglich ist. Bisher gilt: Das Spielen bleibt nicht sexuell. Genitalien bleiben bedeckt.\n\n#### Wichtig!\nWährend unserer Treffen gibt es dort eine Video-Überwachung. Sie dient der Sicherheit. Die Aufnahmen schützen das Personal der Bar, falls etwas passiert. Nach 48 Stunden werden die Aufnahmen automatisch gelöscht."
+          },
+          "en": {
+            "label": "Playing",
+            "question": "Is \"Playing\" allowed?",
+            "answer": "### WHIP meetup\nAt our regular meetup, playing, i.e. practicing BDSM, should be avoided. We do have the venue to ourselves, but the focus is on exchange. This gives new people an easy, low-threshold way in.\n\n### Play-WHIP\nHere we also have the venue entirely to ourselves. Playing is allowed but not mandatory.\nYou should be fine with the fact that people around you might be playing. However, there is no expectation, let alone obligation, that anyone present plays at all. [Our principles](/en/principles.html) remain the top priority, as always. Our only hope is that we have a wonderful time together.\n\nIf you play, please pay attention to your surroundings and let's find out together what is acceptable for the venue. So far, the venue's limit is that play stays non-sexual, so genitals must remain covered. \n\n#### Important!\nThe Play-WHIP venue is video-monitored for safety reasons during our events. The recordings are automatically deleted after 48 hours and serve solely to protect the bar staff in case of any incidents."
+          }
+        },
+        {
+          "id": "wie-sollte-ich-mich-kleiden",
+          "enId": "how-should-i-dress",
+          "de": {
+            "label": "Kleidung",
+            "question": "Wie sollte ich mich kleiden?",
+            "answer": "### WHIP-Stammtisch\nAm besten in dem Outfit, in dem du dich am wohlsten fühlst.\n\n### Play-WHIP\nKommt in den Outfits, in denen ihr euch wohlfühlt oder zieht euch ggf. vor Ort noch bequem/schick/sexy an, wenn ihr das möchtet. Ihr habt die Wahl."
+          },
+          "einfach": {
+            "label": "Kleidung",
+            "question": "Was soll ich anziehen?",
+            "answer": "### WHIP-Stammtisch\nZieh an, worin du dich am wohlsten fühlst.\n\n### Play-WHIP\nKomm in Kleidung, in der du dich wohlfühlst. Du kannst dich vor Ort auch umziehen. Zum Beispiel in bequeme, schicke oder sexy Kleidung. Du hast die Wahl."
+          },
+          "en": {
+            "label": "What to wear",
+            "question": "How should I dress?",
+            "answer": "### WHIP meetup\nWear the outfit in which you feel most comfortable.\n\n### Play-WHIP\nCome in whatever outfit you feel comfortable in or change into something comfy/chic/sexy on site if you like. It's your choice."
+          }
+        },
+        {
+          "id": "gibt-es-vor-ort-speisen-getraenke",
+          "enId": "are-there-food-drinks-on-site",
+          "de": {
+            "label": "Essen & Trinken",
+            "question": "Gibt es vor Ort Speisen/Getränke?",
+            "answer": "### WHIP-Stammtisch\nEs gibt in der Location Getränke mit einem Preis, der sich in einem angegebenen Rahmen, je nach eigenen Möglichkeiten, selbst ausgesucht werden kann. Essen kann mitgebracht werden, direkt gegenüber gibt es die Möglichkeit Kebab und Pizza (auch vegan) zu bekommen. \n\n### Play-WHIP\nEs gibt in der Location Getränke. Essen kann mitgebracht werden, in der Nähe gibt es viele Möglichkeiten sich zu versorgen."
+          },
+          "einfach": {
+            "label": "Essen und Trinken",
+            "question": "Gibt es dort Essen und Trinken?",
+            "answer": "### WHIP-Stammtisch\nEs gibt Getränke. Den Preis suchst du selbst aus. Dafür gibt es eine Preis-Spanne. Zahl so viel, wie du kannst.\n\nEssen kannst du mitbringen. Direkt gegenüber gibt es auch Kebab und Pizza. Beides gibt es auch vegan.\n\n### Play-WHIP\nEs gibt Getränke. Essen kannst du mitbringen. In der Nähe kannst du auch viel zu essen kaufen."
+          },
+          "en": {
+            "label": "Food & drinks",
+            "question": "Are there food/drinks on site?",
+            "answer": "### WHIP meetup\nThere are drinks at the venue and you can choose what to pay for them within a given range, depending on your own means. You can bring your own food. Directly opposite, you can get kebab and pizza (vegan options too). \n\n### Play-WHIP\nThere are drinks at the venue. You can bring your own food, and there are plenty of places nearby to get something to eat."
+          }
+        },
+        {
+          "id": "kostet-der-besuch-etwas",
+          "enId": "does-a-visit-cost-anything",
+          "de": {
+            "label": "Kosten",
+            "question": "Kostet der Besuch etwas?",
+            "answer": "Nein, der Besuch kostet nichts. Es wäre aber schön, wenn die Orte an denen wir sein dürfen ein wenig davon haben. Wenn ihr daher über den Abend ein paar Getränke bestellen könnt, wäre das großartig.  \nSollte das aktuell für dich nicht passen, ist das natürlich auch okay."
+          },
+          "einfach": {
+            "label": "Kosten",
+            "question": "Kostet der Besuch etwas?",
+            "answer": "Nein, der Besuch kostet nichts.\n\nWir sind an diesen Orten zu Gast. Die Orte sollen auch etwas von uns haben. Deshalb freuen wir uns, wenn du dort ein paar Getränke bestellst. Wenn das gerade nicht geht, ist das natürlich auch okay."
+          },
+          "en": {
+            "label": "Cost",
+            "question": "Does a visit cost anything?",
+            "answer": "No, visiting doesn't cost anything. However, it would be nice if the venues that host us get a little something out of it. So if you can order a few drinks over the evening, that would be great.  \nOf course, it's also okay if that doesn't fit your budget right now."
+          }
+        },
+        {
+          "id": "wird-in-der-location-geraucht",
+          "enId": "is-smoking-allowed-in-the-venue",
+          "de": {
+            "label": "Rauchen",
+            "question": "Wird in der Location geraucht?",
+            "answer": "In der Location selbst wird nicht geraucht, aber davor sind zuweilen rauchende Menschen anzutreffen."
+          },
+          "einfach": {
+            "label": "Rauchen",
+            "question": "Darf man dort rauchen?",
+            "answer": "Drinnen raucht niemand. Vor der Tür rauchen manchmal Menschen."
+          },
+          "en": {
+            "label": "Smoking",
+            "question": "Is smoking allowed in the venue?",
+            "answer": "Smoking is not allowed inside the venue, but you'll sometimes find people smoking outside."
+          }
+        },
+        {
+          "id": "sind-die-locations-barrierefrei",
+          "enId": "are-the-venues-accessible",
+          "de": {
+            "label": "Barrierefreiheit",
+            "question": "Sind die Locations barrierefrei?",
+            "answer": "Leider nur teilweise:\n- **WHIP-Stammtisch:** Die Location ist über eine Rampe erreichbar, zur Toilette führt allerdings eine Stufe.\n- **Play-WHIP:** Die Location ist nur über eine Treppe erreichbar und daher leider nicht barrierefrei.\n\nBei beiden Treffen ist das Licht eher gedimmt, damit es gemütlich ist. Im Hintergrund läuft Musik, aber nicht zu laut.\n\nWenn du Fragen hast oder Unterstützung brauchst, [schreib uns gern](#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen). Wir schauen gemeinsam, was möglich ist."
+          },
+          "einfach": {
+            "label": "Barrierefreiheit",
+            "question": "Sind die Orte barrierefrei?",
+            "answer": "Leider nur zum Teil:\n- **WHIP-Stammtisch:** Eine Rampe führt in den Raum. Aber auf dem Weg zur Toilette gibt es eine Stufe.\n- **Play-WHIP:** Hier gibt es nur eine Treppe. Der Ort ist deshalb leider nicht barrierefrei.\n\nBei beiden Treffen ist das Licht eher dunkel. So ist es gemütlich. Im Hintergrund läuft Musik. Sie ist nicht zu laut.\n\nHast du Fragen? Oder brauchst du Hilfe? Dann [schreib uns gern](#wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen). Wir schauen zusammen, was möglich ist."
+          },
+          "en": {
+            "label": "Accessibility",
+            "question": "Are the venues accessible?",
+            "answer": "Only partly, unfortunately:\n- **WHIP meetup:** The venue can be reached via a ramp, but there is one step up to the toilet.\n- **Play-WHIP:** The venue can only be reached via a staircase, so it is unfortunately not accessible.\n\nBoth meetups have rather dim lighting to keep things cozy. There's music in the background, but not too loud.\n\nIf you have questions or need support, [feel free to reach out](#how-do-i-reach-the-organizers-how-can-i-contact-you). We'll look together at what's possible."
+          }
+        },
+        {
+          "id": "ich-traue-mich-nicht-alleine-vorbeizukommen-was-kann-ich-tun",
+          "enId": "i-m-not-brave-enough-to-come-alone-what-can-i-do",
+          "de": {
+            "label": "Lieber nicht alleine?",
+            "question": "Ich traue mich nicht (alleine) vorbeizukommen, was kann ich tun?",
+            "answer": "Das ist voll okay! Wenn du möchtest, kannst du eine befreundete Person fragen, ob sie dich begleiten möchte. Das macht den ersten Schritt leichter."
+          },
+          "einfach": {
+            "label": "Nicht allein kommen",
+            "question": "Ich traue mich nicht, allein zu kommen. Was kann ich tun?",
+            "answer": "Das ist völlig okay! Frag doch eine befreundete Person, ob sie mitkommt. Dann ist der erste Schritt leichter."
+          },
+          "en": {
+            "label": "Rather not come alone?",
+            "question": "I'm not brave enough (to come alone), what can I do?",
+            "answer": "That's totally okay! If you like, you can ask a friend to accompany you. This makes the first step easier."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "de": "Kontakt & Hilfe",
+        "einfach": "Kontakt und Hilfe",
+        "en": "Contact & help"
+      },
+      "questions": [
+        {
+          "id": "wie-erreiche-ich-die-orga-wie-kann-ich-kontakt-aufnehmen",
+          "enId": "how-do-i-reach-the-organizers-how-can-i-contact-you",
+          "de": {
+            "label": "Orga erreichen",
+            "question": "Wie erreiche ich die Orga? Wie kann ich Kontakt aufnehmen?",
+            "answer": "<div class=\"callout\">\n\n### Wichtiger Hinweis für den Erstkontakt\n**Wir sind [keine Partnerbörse oder Kontaktvermittlung](#kann-ich-bei-euch-eine-partnerperson-finden).**\n\nSchreibt gern, wie ihr zu uns gefunden habt oder was auch immer ihr sonst mögt. Sehr wichtig ist uns aber, dass ihr kurz euer Alter mit uns teilt und dass ihr [unsere Prinzipien](/prinzipien.html) sowie [das Konzept](/konzept.html) gelesen und verstanden habt. <br/>\nLeider haben wir schlechte Erfahrungen machen müssen, weshalb wir inzwischen darauf bestehen.\n\n</div>\n\nAm besten sind wir über unsere [Telegramgruppe](https://t.me/+ohpo9UueL2AwNmQy) oder via E-Mail unter [kontakt@whip-leipzig.de](mailto:kontakt@whip-leipzig.de) erreichbar.\n\nDer Einladungslink für Telegram ist für die \"Lounge\" und noch nicht in die Hauptgruppe. So vermeiden wir Bots in unserer Hauptgruppe und ermöglichen einen Raum, in dem zunächst nur die neue Person und die Organisierenden Zugriff haben. Bots schreiben meist gar nichts oder über ominöse Jobangebote. 😁\nNach dem Bot-Check geht es dann in die Hauptgruppe.\n\nBitte beachtet daher, dass wir auch annehmen, dass es sich bei einem beigetretenen Konto um einen Bot handelt, wenn keine Reaktion auf unsere Willkommensnachricht erfolgt. In diesem Fall entfernen wir das Konto zunächst wieder aus dem Kanal."
+          },
+          "einfach": {
+            "label": "Orga erreichen",
+            "question": "Wie erreiche ich die Orga?",
+            "answer": "<div class=\"callout\">\n\n### Wichtig für deine erste Nachricht\n**Wir sind [keine Partner-Börse](#kann-ich-bei-euch-eine-partnerperson-finden). Wir vermitteln keine Kontakte.**\n\nBitte schreib uns diese Dinge:\n- wie alt du bist\n- dass du unsere [Prinzipien](/einfach/prinzipien.html) gelesen und verstanden hast\n- dass du unser [Konzept](/einfach/konzept.html) gelesen und verstanden hast\n\nDarauf bestehen wir. Denn leider hatten wir schon schlechte Erfahrungen.\n\nDu kannst uns gern noch mehr schreiben. Zum Beispiel, wie du uns gefunden hast.\n\n</div>\n\nSo erreichst du uns am besten:\n- in unserer [Telegram-Gruppe](https://t.me/+ohpo9UueL2AwNmQy)\n- per E-Mail an [kontakt@whip-leipzig.de](mailto:kontakt@whip-leipzig.de)\n\nDer Link zu Telegram führt zuerst in die „Lounge“. Die Lounge ist wie ein Vorraum. Dort sind nur du und die Orga. Danach kommst du in die Haupt-Gruppe.\n\nSo halten wir Bots fern. Bots sind Computer-Programme, die sich als Menschen ausgeben. Bots schreiben meist gar nichts. Oder sie schreiben über seltsame Job-Angebote. 😁\n\nBitte antworte deshalb auf unsere Willkommens-Nachricht. Sonst halten wir dich für einen Bot. Dann nehmen wir dich erst mal wieder aus der Gruppe."
+          },
+          "en": {
+            "label": "Reaching the organizers",
+            "question": "How do I reach the organizers? How can I contact you?",
+            "answer": "<div class=\"callout\">\n\n### Important note for your first contact with us\n**We are [not a dating platform or a matchmaking service](#can-i-find-a-partner-with-you).**\n\nPlease feel free to tell us how you found us or anything else you’d like to share. However, it is very important to us that you also tell us your age and confirm that you have read and understood [our principles](/en/principles.html) as well as [our concept](/en/concept.html).<br/>\nUnfortunately, we have had some bad experiences, which is why we have to insist on this.\n\n</div>\n\nThe best way to contact us is via our [Telegram group](https://t.me/+ohpo9UueL2AwNmQy) or email at [kontakt@whip-leipzig.de](mailto:kontakt@whip-leipzig.de).\n\nThe Telegram invitation link leads to the \"Lounge\", not yet to the main group. This keeps bots out of our main group and gives us a room that, at first, only the new person and the organizers can access. Bots usually write nothing at all or something about dubious job offers. 😁\nAfter the bot check, you'll be moved to the main group.\n\nPlease note that we assume an account that has joined is a bot if there is no reply to our welcome message. In this case, we will remove the account from the channel for now."
+          }
+        },
+        {
+          "id": "ich-verspuere-einen-leidensdruck-mit-meinen-neigungen-was-kann-ich-tun",
+          "enId": "i-m-struggling-with-my-kink-interests-what-can-i-do",
+          "de": {
+            "label": "Leidensdruck",
+            "question": "Ich verspüre einen Leidensdruck mit meinen Neigungen, was kann ich tun?",
+            "answer": "Das tut uns sehr leid, aber es gibt Hilfe!\nWenn du eine Hausarztperson hast und ihr vertraust, kann diese Person die erste Ansprechperson sein.\n\nDazu gibt es für direkte Hilfe:\n- die TelefonSeelsorge unter [0800 111 0 111](tel:+498001110111), [0800 111 0 222](tel:+498001110222) und [116123](tel:116123) sowie online unter [www.telefonseelsorge.de](https://www.telefonseelsorge.de)\n- das SeeleFon unter [0228 7100 24 24](tel:+4922871002424) bzw. [www.bapk.de](https://www.bapk.de)\n- die Online-Beratung der Caritas: [www.caritas.de](https://www.caritas.de/hilfeundberatung/onlineberatung)\n\nTherapeutys kannst du hier finden:\n- [www.weisse-liste.de](https://www.weisse-liste.de)\n- [www.bptk.de](https://www.bptk.de/service/therapeutensuche)\n\nWenn du eine geflüchtete Person bist, gibt es noch die [Queer Refugees](https://queer-refugees.de)."
+          },
+          "einfach": {
+            "label": "Hilfe bei Leid",
+            "question": "Ich leide unter meinen Vorlieben. Was kann ich tun?",
+            "answer": "Das tut uns sehr leid. Aber es gibt Hilfe!\n\nVertraust du deiner Hausarzt-Praxis? Dann kannst du dich zuerst dort melden.\n\nHier bekommst du sofort Hilfe:\n- bei der TelefonSeelsorge: Ruf an unter [0800 111 0 111](tel:+498001110111), [0800 111 0 222](tel:+498001110222) oder [116123](tel:116123). Oder schau auf [www.telefonseelsorge.de](https://www.telefonseelsorge.de).\n- beim SeeleFon: Ruf an unter [0228 7100 24 24](tel:+4922871002424). Oder schau auf [www.bapk.de](https://www.bapk.de).\n- bei der Online-Beratung der Caritas: [www.caritas.de](https://www.caritas.de/hilfeundberatung/onlineberatung)\n\nHier kannst du nach einer Therapie suchen:\n- [www.weisse-liste.de](https://www.weisse-liste.de)\n- [www.bptk.de](https://www.bptk.de/service/therapeutensuche)\n\nBist du geflüchtet? Dann kann dir auch [Queer Refugees](https://queer-refugees.de) helfen."
+          },
+          "en": {
+            "label": "Struggling with your kink",
+            "question": "I'm struggling with my kink/interests. What can I do?",
+            "answer": "We're really sorry you're feeling this way, but help is available!\nIf you have a GP you trust, they can be your first point of contact.\n\nThere are also some other services, but these are mostly in German.\n\nFor direct support:\n- TelefonSeelsorge (phone counseling) at [0800 111 0 111](tel:+498001110111), [0800 111 0 222](tel:+498001110222) and [116 123](tel:116123) or online at [www.telefonseelsorge.de](https://www.telefonseelsorge.de)\n- SeeleFon at [0228 7100 24 24](tel:+4922871002424) or [www.bapk.de](https://www.bapk.de)\n- Caritas online counseling: [www.caritas.de](https://www.caritas.de/hilfeundberatung/onlineberatung)\n\nYou can find therapists here:\n- [www.weisse-liste.de](https://www.weisse-liste.de)\n- [www.bptk.de](https://www.bptk.de/service/therapeutensuche)\n\nIf you are a refugee, there is also [Queer Refugees](https://queer-refugees.de)."
+          }
+        },
+        {
+          "id": "meine-frage-wurde-hier-nicht-beantwortet",
+          "enId": "my-question-wasnt-answered-here",
+          "de": {
+            "label": "Frage nicht beantwortet?",
+            "question": "Meine Frage wurde hier nicht beantwortet...",
+            "answer": "Diese FAQ ist nur ein erster Anlaufpunkt für deine Fragen. Solltest du weitere haben, sprich gerne die Orgas an."
+          },
+          "einfach": {
+            "label": "Frage nicht beantwortet?",
+            "question": "Meine Frage steht nicht hier. Was nun?",
+            "answer": "Hier stehen nur die häufigsten Fragen. Du hast noch eine andere Frage? Dann sprich die Orga gern an. Oder [schreib uns](/einfach/kontakt.html)."
+          },
+          "en": {
+            "label": "Question not answered?",
+            "question": "My question wasn't answered here...",
+            "answer": "This FAQ is only a starting point for your questions. If you have further questions, please feel free to speak to the organizers."
+          }
+        }
+      ]
+    }
+  ]
+}

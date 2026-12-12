@@ -36,7 +36,7 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
 ## Structure worth knowing
 
 - `_src/*.md` = German content, `_src/en/*.md` = English content. These are independent files,
-  not an automated translation.
+  not an automated translation. The FAQ is the exception: see `faq.json` below.
 - `_src/einfach/*.md` = German in einfache Sprache (written to DIN 8581-1), served under
   `/einfach/` with the **same slugs as German**. It covers the content pages only: legal pages
   (Datenschutz, Impressum) deliberately have no einfache-Sprache version, and its footer links
@@ -45,11 +45,9 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   Safer Space explained on first use, "du" throughout, no abbreviations like "ggf.").
   - The switcher gets its target from the files present in `_src/einfach/`: a page without a
     file there links to `/einfach/` instead. Nothing else to register.
-  - Its nav, footer links and FAQ overview live in `_src/einfach/einfach.11tydata.json`, under
-    one `einfach` key — not as `navigation`/`legallinks`, which the data cascade would merge
-    into the global arrays.
-  - FAQ questions are written as `<h2 id="...">` with the **same id** as the matching question
-    in `_src/faq.md`, so deep links work the same in both; keep them in step.
+  - Its nav and footer links live in `_src/einfach/einfach.11tydata.json`, under one `einfach`
+    key — not as `navigation`/`legallinks`, which the data cascade would merge into the global
+    arrays.
   - These pages emit no `hreflang` links (they are German too) and no Event JSON-LD (the
     standard German homepage already does).
 - `_src/_data/slugTranslations.json` maps German slugs to English ones (e.g. `konzept` →
@@ -63,12 +61,21 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   `_src/_data/legallinks.json` / the same file (`legallinks` field) maintain header and footer
   navigation separately per language. A new page in the main nav needs entries in all three
   variants (see einfache Sprache above).
-- The grouped "Auf einen Blick" / "At a glance" overview atop the FAQ comes from
-  `_src/_data/faqOverview.json` (DE) and the `faqOverview` field in `_src/en/en.11tydata.json`
-  (EN): one entry per `##` question, holding its heading id and a short label. The FAQ body is
-  sorted in the same group order. Adding, renaming or moving a question means updating both
-  the page and its overview entry, in all three variants — the `faqOverviewCheck` transform in
-  `.eleventy.js` fails the build until the two match.
+- `_src/_data/faq.json` holds the whole FAQ, in all three variants: `overviewTitle`, then
+  `groups`, each with a `title` and its `questions`. A question has two anchor ids, `id` (DE
+  and einfache Sprache share it, so deep links work the same in both) and `enId`, and per
+  variant (`de`, `einfach`, `en`) a short `label` for the "Auf einen Blick" overview, the
+  `question` and the `answer` (Markdown). The three `faq.md` pages are just an intro plus the
+  `{% faqOverview %}` and `{% faqBody %}` shortcodes, rendered by `lib/faq.js`.
+  - The admin backend edits this file and commits it like `meetings.json` — keep its shape
+    stable. Ids never change once set, even when a question is reworded, so links keep working.
+  - A variant with label, question and answer all empty is left out of that page and its
+    overview (e.g. a question not yet translated); half-filled is an error.
+  - Answers may contain only the raw HTML the admin's editor makes: `<br/>`,
+    `<span lang="..">`, `<div class="callout">`. Meeting times go in as placeholders —
+    `{start}`, `{end}`, `{newcomerStart}`, `{newcomerLead}` — filled in from `lib/time.js`.
+  - `validateFaq` in `lib/faq.js` checks all of that when the build starts and stops the build
+    with a list of problems, so a bad save never goes live.
 - `site.name` from `_src/_data/site.json` is the site-wide title suffix (`<title>`, `og:title`,
   `twitter:title` all render as `{{ title }} | {{ site.name }}` in `header.njk`). There is no
   separate `site.title` — don't reference one.
@@ -166,16 +173,17 @@ tags and the Organization JSON-LD, all in `_src/_includes/templates/header.njk`.
 - **Event JSON-LD**: `start-de.njk`/`start-en.njk` emit `schema.org/Event` markup for every entry
   in `meetings.json`, built by the `eventsJsonLd` shortcode in `.eleventy.js`. `location`
   intentionally only ever contains the city ("Leipzig"), never a street address — the exact venue
-  is deliberately not published anywhere on this site (see [faq.md](_src/faq.md) on the vetting
-  process for new attendees) — don't let structured data become the one place that leaks it.
+  is deliberately not published anywhere on this site (see the FAQ in
+  [faq.json](_src/_data/faq.json) on the vetting process for new attendees) — don't let
+  structured data become the one place that leaks it.
 
 ## Meeting times: Europe/Berlin, not the build machine's clock
 
 `meetings.json` gives times implicitly as Europe/Berlin wall-clock time: `MEETING_START`,
 `MEETING_END` and `NEWCOMER_LEAD_MINUTES` in [lib/time.js](lib/time.js) are the only place
 they're set. `.eleventy.js` formats them per language as the `meetingTimes` global data, which
-the homepage dates and the FAQ text (`{{ meetingTimes.de.start }}` etc.) use — write every
-time in content through it.
+the homepage dates and the FAQ text (the `{start}` etc. placeholders in `faq.json`) use — write
+every time in content through it.
 
 `berlinIsoDateTime(date, time)` in the same file converts a time to a proper ISO 8601 string
 with the correct, DST-aware UTC offset (`+02:00` in summer, `+01:00` in winter) — both
