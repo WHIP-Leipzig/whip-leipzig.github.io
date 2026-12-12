@@ -9,15 +9,17 @@ on:
     - cron: "0 3 * * *"
   workflow_dispatch:
 
+# Each job gets only what it needs: the build, which runs npm packages, can't publish.
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  actions: read # to find the last successful run (see "Only meetings changed?")
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read # configure-pages reads the repository's Pages settings
+      actions: read # to find the last successful run (see "Only meetings changed?")
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
@@ -75,6 +77,9 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     # Only deploys are serialized. At workflow level this group would also queue pull request
     # runs, and a queued PR run would replace (cancel) a pending deploy.
     concurrency:
