@@ -68,7 +68,9 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   `question` and the `answer` (Markdown). The three `faq.md` pages are just an intro plus the
   `{% faqOverview %}` and `{% faqBody %}` shortcodes, rendered by `lib/faq.js`.
   - The admin backend edits this file and commits it like `meetings.json` — keep its shape
-    stable. Ids never change once set, even when a question is reworded, so links keep working.
+    stable. An id is made from the question the first time its language is filled in (`""`
+    until then) and never changes after that, even when the question is reworded, so links keep
+    working.
   - A variant with label, question and answer all empty is left out of that page and its
     overview (e.g. a question not yet translated); half-filled is an error.
   - Answers may contain only the raw HTML the admin's editor makes: `<br/>`,
