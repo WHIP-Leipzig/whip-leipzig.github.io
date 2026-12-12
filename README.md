@@ -115,12 +115,12 @@ Datum, optionales Thema). Daraus entstehen automatisch:
 
 ## Deployment
 
-Jeder Push auf `main` löst [.github/workflows/main.yml](.github/workflows/main.yml) aus: Build
-mit Eleventy, Barrierefreiheits-Tests, Veröffentlichung über GitHub Pages. Schlägt ein Test fehl,
-wird nicht veröffentlicht. Ausnahme: Ändert sich seit dem letzten erfolgreichen Lauf nur
-`_src/_data/meetings.json` (Termine speichern im Admin-Backend), entfallen die Tests, damit neue Termine
-schnell online sind. Ein täglicher Lauf baut und testet alles neu und nimmt vergangene Termine
-von der Startseite. Pull Requests durchlaufen Build und Tests, ohne zu veröffentlichen. Eine
+Jeder Push auf `main` löst [.github/workflows/main.yml](.github/workflows/main.yml) aus: Build mit
+Eleventy, Barrierefreiheits-Tests, Veröffentlichung über GitHub Pages. Schlägt ein Test fehl, wird
+nicht veröffentlicht. Ausnahme: Ändert sich seit dem letzten erfolgreichen Lauf nur
+`_src/_data/meetings.json` (Termine speichern im Admin-Backend), entfallen die Tests, damit neue
+Termine schnell online sind. Ein täglicher Lauf baut und testet alles neu und nimmt vergangene
+Termine von der Startseite. Pull Requests durchlaufen Build und Tests, ohne zu veröffentlichen. Eine
 Staging-Umgebung gibt es nicht, `main` ist production.
 
 ## Mitwirken

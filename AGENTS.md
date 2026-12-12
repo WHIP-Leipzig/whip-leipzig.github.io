@@ -26,8 +26,8 @@ must stay in sync, as must `node-version` in `.github/workflows/main.yml` and th
 instructions in the README.
 
 Before any commit that touches templates/data/config/styles: `npm test` must pass, and the
-build must produce all expected pages under `_site/` (currently 30 files: DE, einfache-Sprache and EN
-pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
+build must produce all expected pages under `_site/` (currently 30 files: DE, einfache-Sprache and
+EN pages, `sitemap.xml`, `treffen.ics`, redirect pages, `app.css`).
 
 If an edit to a Sass partial (`_src/assets/css/_*.scss`) doesn't show up in
 `_site/assets/css/app.css` on an incremental rebuild, `touch _src/assets/css/app.scss` and build
@@ -83,7 +83,7 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
     `####` (the question is the `<h2>`; the admin's editor writes them so, the build doesn't
     check it). Meeting times go in as placeholders — `{start}`, `{end}`, `{newcomerStart}`,
     `{newcomerLead}` — filled in from `lib/time.js`.
-  - `validateFaq` in `lib/faq.js` checks all of that when each build starts (watch mode too)
+  - `validateFaq` in `lib/faq.js` checks the rest of that when each build starts (watch mode too)
     and stops the build with a list of problems, so a bad save never goes live. whip-admin
     repeats these checks in `src/lib/faq.ts`: change both together.
 - `site.name` from `_src/_data/site.json` is the site-wide title suffix (`<title>`, `og:title`,
@@ -116,28 +116,27 @@ guessing.
 
 The accessibility statement (`_src/barrierefreiheit.md` / `_src/en/accessibility.md`) follows the
 same rule. It claims full WCAG 2.2 AA conformance (backed by `tests/a11y.spec.js`) as a
-**voluntary** commitment (the site is, in
-the maintainers' assessment, outside the BFSG's scope — don't reword that into a legal
-obligation) and names the date of the last review. A change that touches accessibility (markup,
-colours, focus, new content types) means either keeping that claim true or listing the gap there,
-and a fresh review means updating the date — in both languages. Like the other legal pages it
-has no einfache-Sprache version.
+**voluntary** commitment (the site is, in the maintainers' assessment, outside the BFSG's scope —
+don't reword that into a legal obligation) and names the date of the last review. A change that
+touches accessibility (markup, colours, focus, new content types) means either keeping that claim
+true or listing the gap there, and a fresh review means updating the date — in both languages. Like
+the other legal pages it has no einfache-Sprache version.
 
 ## Accessibility tests
 
 `tests/a11y.spec.js` runs against the built `_site/` (served by the dependency-free
-`tests/serve.js`) and takes its page list from `_site/sitemap.xml`, so a new page is tested
-without registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus best practices
-(light and dark mode), and the checks axe can't make — focus ring ≥ 3:1 on every Tab stop, no
-overflow at 320px or under WCAG text-spacing overrides, skip link first, no `a[role="button"]`,
-and 24px target spacing in the FAQ overview. CI runs them before upload, so a failure blocks the
-deploy (the daily scheduled run included). One exception: a push that changes nothing but
-`_src/_data/meetings.json` since the last successful run (a meetings save in the admin) skips
-them, so new dates go live fast; the daily run tests that state too. That relies on topics being
-one line of at most whip-admin's `TOPIC_MAX` characters. Widening this to other files means
-first checking that their content can't break a check. Each check was confirmed to fail on a deliberately
-broken build — if a test is red, fix the site, don't loosen the test. Not covered automatically:
-whether foreign-language phrases carry `lang` (e.g. `<span lang="en">`) — check that by hand.
+`tests/serve.js`) and takes its page list from `_site/sitemap.xml`, so a new page is tested without
+registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus best practices (light and dark
+mode), and the checks axe can't make — focus ring ≥ 3:1 on every Tab stop, no overflow at 320px or
+under WCAG text-spacing overrides, skip link first, no `a[role="button"]`, and 24px target spacing
+in the FAQ overview. CI runs them before upload, so a failure blocks the deploy (the daily scheduled
+run included). One exception: a push that changes nothing but `_src/_data/meetings.json` since the
+last successful run (a meetings save in the admin) skips them, so new dates go live fast; the daily
+run tests that state too. That relies on topics being one line of at most whip-admin's `TOPIC_MAX`
+characters. Widening this to other files means first checking that their content can't break a
+check. Each check was confirmed to fail on a deliberately broken build — if a test is red, fix the
+site, don't loosen the test. Not covered automatically: whether foreign-language phrases carry
+`lang` (e.g. `<span lang="en">`) — check that by hand.
 
 ## Content Security Policy
 
@@ -181,10 +180,10 @@ tags and the Organization JSON-LD, all in `_src/_includes/templates/header.njk`.
   `og:image`/`twitter:image`. It's a generated asset, not hand-drawn — regenerate it (e.g. by
   screenshotting the SVG on that background at 1200×1200) if the logo ever changes, rather than
   hand-editing the PNG.
-- **Event JSON-LD**: `start-de.njk`/`start-en.njk` emit `schema.org/Event` markup for every
-  upcoming entry in `meetings.json`, built by the `eventsJsonLd` shortcode in `.eleventy.js`. `location`
-  intentionally only ever contains the city ("Leipzig"), never a street address — the exact venue
-  is deliberately not published anywhere on this site (see the FAQ in
+- **Event JSON-LD**: `start-de.njk`/`start-en.njk` emit `schema.org/Event` markup for every upcoming
+  entry in `meetings.json`, built by the `eventsJsonLd` shortcode in `.eleventy.js`. `location`
+  intentionally only ever contains the city ("Leipzig"), never a street address — the exact venue is
+  deliberately not published anywhere on this site (see the FAQ in
   [faq.json](_src/_data/faq.json) on the vetting process for new attendees) — don't let
   structured data become the one place that leaks it.
 

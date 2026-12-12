@@ -25,9 +25,9 @@ jobs:
     # A push that changes nothing but meetings.json since the last successful run (e.g. a meetings
     # save in the admin backend) skips the accessibility tests, so new dates go live in under a
     # minute instead of two or three. Topics can't break the checks: a 120-character word (the
-    # admin's TOPIC_MAX) and HTML-like text both pass. Comparing with the last success, not the previous push, means a change whose
-    # tests failed never slips out with the next meetings save. Pull requests, manual and
-    # scheduled runs always test everything.
+    # admin's TOPIC_MAX) and HTML-like text both pass. Comparing with the last success, not the
+    # previous push, means a change whose tests failed never slips out with the next meetings save.
+    # Pull requests, manual and scheduled runs always test everything.
     - name: 🔍 Only meetings changed?
       id: scope
       if: github.event_name == 'push'
