@@ -119,7 +119,13 @@ export default function(eleventyConfig) {
   // publishing a broken page.
   let faq;
   eleventyConfig.on("eleventy.before", () => {
-    faq = validateFaq(JSON.parse(readFileSync(new URL("./_src/_data/faq.json", import.meta.url), "utf8")));
+    const text = readFileSync(new URL("./_src/_data/faq.json", import.meta.url), "utf8");
+    try {
+      faq = JSON.parse(text);
+    } catch (error) {
+      throw new Error(`_src/_data/faq.json is not valid JSON: ${error.message}`, { cause: error });
+    }
+    validateFaq(faq);
   });
   eleventyConfig.addShortcode("faqOverview", function() {
     return faqOverviewHtml(faq, urlVariant(this.page.url));

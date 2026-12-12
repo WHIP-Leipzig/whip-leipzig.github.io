@@ -159,8 +159,11 @@ aside li {
     margin-bottom: 0.4rem;
   }
 
+  // A long word in a label (e.g. "Einverständniserklärung") breaks inside its grid column
+  // instead of widening it past the screen at 320px.
   a {
     text-decoration: none;
+    overflow-wrap: anywhere;
   }
 }
 

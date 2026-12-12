@@ -60,8 +60,9 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
 - `_src/_data/navigation.json` / `_src/en/en.11tydata.json` (the `navigation` field) and
   `_src/_data/legallinks.json` / the same file (`legallinks` field) maintain header and footer
   navigation separately per language. A new page in the main nav needs entries in all three
-  variants (see einfache Sprache above). The admin's FAQ link dialog reads these files too
-  (`SITE_PAGE_PATHS` in whip-admin): moving one needs the same change there.
+  variants (see einfache Sprache above). The admin's FAQ link dialog reads these files and
+  `_src/einfach/einfach.11tydata.json` too (`SITE_PAGE_PATHS`/`sitePages` in whip-admin): moving
+  one or renaming its keys needs the same change there.
 - `_src/_data/faq.json` holds the whole FAQ, in all three variants: `overviewTitle`, then
   `groups`, each with a `title` and its `questions`. A question has two anchor ids, `id` (DE
   and einfache Sprache share it, so deep links work the same in both) and `enId`, and per
@@ -78,9 +79,10 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   - A variant with label, question and answer all empty is left out of that page and its
     overview (e.g. a question not yet translated); half-filled is an error.
   - Answers may contain only the raw HTML the admin's editor makes: `<br/>`,
-    `<span lang="xx">`, `<div class="callout">`. Subheadings are `###`, below them `####` (the
-    question is the `<h2>`). Meeting times go in as placeholders — `{start}`, `{end}`,
-    `{newcomerStart}`, `{newcomerLead}` — filled in from `lib/time.js`.
+    `<span lang="en">` (or `"de"`), `<div class="callout">`. Subheadings are `###`, below them
+    `####` (the question is the `<h2>`; the admin's editor writes them so, the build doesn't
+    check it). Meeting times go in as placeholders — `{start}`, `{end}`, `{newcomerStart}`,
+    `{newcomerLead}` — filled in from `lib/time.js`.
   - `validateFaq` in `lib/faq.js` checks all of that when each build starts (watch mode too)
     and stops the build with a list of problems, so a bad save never goes live. whip-admin
     repeats these checks in `src/lib/faq.ts`: change both together.
@@ -88,7 +90,7 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
   `twitter:title` all render as `{{ title }} | {{ site.name }}` in `header.njk`). There is no
   separate `site.title` — don't reference one.
 - `_src/_data/meetings.json` is the single source of truth for meeting dates. It feeds both the
-  meeting list on the homepage (`start-de.njk`/`start-en.njk`) and the iCal feed
+  meeting list on the homepage (`start-de.njk`/`start-en.njk`/`start-einfach.njk`) and the iCal feed
   (`_src/feed.11ty.js`, served as `/treffen.ics`). A meeting without a `topic` needs the empty
   string `""`, not `null` — the templates check for falsy values. The homepage runs the list
   through the `upcoming` filter (`.eleventy.js`), so past dates disappear on the next build; a
@@ -130,9 +132,10 @@ without registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus be
 overflow at 320px or under WCAG text-spacing overrides, skip link first, no `a[role="button"]`,
 and 24px target spacing in the FAQ overview. CI runs them before upload, so a failure blocks the
 deploy (the daily scheduled run included). One exception: a push that changes nothing but
-`_src/_data/meetings.json` since the last successful run (an admin save) skips them, so new
-dates go live fast; the daily run tests that state too. Widening this to other files means first checking that their
-content can't break a check. Each check was confirmed to fail on a deliberately
+`_src/_data/meetings.json` since the last successful run (a meetings save in the admin) skips
+them, so new dates go live fast; the daily run tests that state too. That relies on topics being
+one line of at most whip-admin's `TOPIC_MAX` characters. Widening this to other files means
+first checking that their content can't break a check. Each check was confirmed to fail on a deliberately
 broken build — if a test is red, fix the site, don't loosen the test. Not covered automatically:
 whether foreign-language phrases carry `lang` (e.g. `<span lang="en">`) — check that by hand.
 
@@ -178,8 +181,8 @@ tags and the Organization JSON-LD, all in `_src/_includes/templates/header.njk`.
   `og:image`/`twitter:image`. It's a generated asset, not hand-drawn — regenerate it (e.g. by
   screenshotting the SVG on that background at 1200×1200) if the logo ever changes, rather than
   hand-editing the PNG.
-- **Event JSON-LD**: `start-de.njk`/`start-en.njk` emit `schema.org/Event` markup for every entry
-  in `meetings.json`, built by the `eventsJsonLd` shortcode in `.eleventy.js`. `location`
+- **Event JSON-LD**: `start-de.njk`/`start-en.njk` emit `schema.org/Event` markup for every
+  upcoming entry in `meetings.json`, built by the `eventsJsonLd` shortcode in `.eleventy.js`. `location`
   intentionally only ever contains the city ("Leipzig"), never a street address — the exact venue
   is deliberately not published anywhere on this site (see the FAQ in
   [faq.json](_src/_data/faq.json) on the vetting process for new attendees) — don't let

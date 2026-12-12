@@ -28,12 +28,12 @@ Nach unserer eigenen Prüfung erfüllt diese Website die Anforderungen der WCAG 
 - Alle Links sind per Tastatur erreichbar. Ein Link „Zum Inhalt springen“ führt an der Navigation vorbei.
 - Die Darstellung folgt der hellen oder dunklen Einstellung deines Systems und lässt sich ohne Informationsverlust bis 400 % vergrößern.
 - Überblendungen beim Seitenwechsel gibt es nur, wenn du in deinem System Bewegung nicht reduziert hast.
-- Bei jeder Änderung prüfen automatische Tests alle Seiten auf die Anforderungen der WCAG 2.2 AA. Schlägt ein Test fehl, wird die Änderung nicht veröffentlicht. Ausnahme sind neue Termine: Sie gehen sofort online, der tägliche Testlauf prüft sie mit.
+- Bei jeder Änderung prüfen automatische Tests alle Seiten auf Anforderungen der WCAG 2.2 AA. Schlägt ein Test fehl, wird die Änderung nicht veröffentlicht. Ausnahme sind Änderungen an den Terminen: Sie gehen sofort online, der tägliche Testlauf prüft sie mit.
 
 ## Entstehung dieser Erklärung
 Diese Erklärung beruht auf einer Selbstbewertung vom 11. Dezember 2026. Geprüft haben wir alle Seiten automatisch mit dem Werkzeug axe und von Hand: Bedienung per Tastatur, Sichtbarkeit des Fokus, Kontraste im hellen und dunklen Modus, Vergrößerung und Bildschirmbreiten ab 320 Pixeln, Textabstände, Größe der Klickflächen, Überschriften, Linktexte und Sprachauszeichnung.
 
-Die Erklärung wurde zuletzt am 11. Dezember 2026 überprüft.
+Die Erklärung wurde zuletzt am 12. Dezember 2026 überprüft.
 
 ## Barrieren melden
 Ist dir auf dieser Website eine Barriere aufgefallen? Oder brauchst du einen Inhalt in einer anderen Form? Dann schreib uns an [kontakt@whip-leipzig.de](mailto:kontakt@whip-leipzig.de). Wir sind ehrenamtlich organisiert und melden uns so bald wie möglich.

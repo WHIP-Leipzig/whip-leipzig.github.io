@@ -28,12 +28,12 @@ Based on our own review, this website fully meets the requirements of WCAG 2.2 A
 - All links can be reached with the keyboard. A "Skip to content" link lets you bypass the navigation.
 - The layout follows your system's light or dark setting and can be zoomed to 400% without losing information.
 - Cross-fades between pages only happen if you haven't turned on reduced motion in your system.
-- With every change, automated tests check all pages against the WCAG 2.2 AA requirements. If a test fails, the change isn't published. The exception is new meeting dates: they go online right away and are checked in the daily test run.
+- With every change, automated tests check all pages against WCAG 2.2 AA requirements. If a test fails, the change isn't published. The exception is changes to the meeting dates: they go online right away and are checked in the daily test run.
 
 ## How this statement was prepared
 This statement is based on a self-assessment carried out on 11 December 2026. We tested every page automatically with the axe tool and by hand: keyboard operation, focus visibility, contrast in light and dark mode, zoom and screen widths from 320 pixels, text spacing, target size, headings, link text and language markup.
 
-This statement was last reviewed on 11 December 2026.
+This statement was last reviewed on 12 December 2026.
 
 ## Reporting barriers
 Have you come across a barrier on this website? Or do you need content in a different format? Then write to us at [kontakt@whip-leipzig.de](mailto:kontakt@whip-leipzig.de). We are volunteer-run and will get back to you as soon as we can.
