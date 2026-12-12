@@ -13,6 +13,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read # to find the last successful run (see "Only meetings changed?")
 
 jobs:
   build:
@@ -20,18 +21,23 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       with:
-        fetch-depth: 0 # the whole push is compared below, not just its last commit
-    # A push that only changes meetings.json (e.g. a save in the admin backend) skips the
-    # accessibility tests, so new dates go live in under a minute instead of two or three. Topics
-    # can't break the checks: a 120-character word and HTML-like text both pass. Pull requests,
-    # manual and scheduled runs always test everything, so the daily run still catches anything.
+        fetch-depth: 0 # compared below with the last successful run, maybe several commits back
+    # A push that changes nothing but meetings.json since the last successful run (e.g. a save in
+    # the admin backend) skips the accessibility tests, so new dates go live in under a minute
+    # instead of two or three. Topics can't break the checks: a 120-character word and HTML-like
+    # text both pass. Comparing with the last success, not the previous push, means a change whose
+    # tests failed never slips out with the next meetings save. Pull requests, manual and
+    # scheduled runs always test everything.
     - name: 🔍 Only meetings changed?
       id: scope
       if: github.event_name == 'push'
       env:
-        BEFORE: ${{ github.event.before }}
+        GH_TOKEN: ${{ github.token }}
       run: |
-        changed=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" 2>/dev/null) || changed=unknown
+        last=$(gh run list --workflow main.yml --branch main --status success --limit 20 \
+          --json headSha,event -q '[.[] | select(.event != "pull_request")][0].headSha') || last=
+        changed=$([ -n "$last" ] && git diff --name-only "$last" "$GITHUB_SHA" 2>/dev/null) || changed=unknown
+        echo "Last successful run: ${last:-none}"
         echo "Changed: $changed"
         if [ "$changed" = "_src/_data/meetings.json" ]; then
           echo "only_meetings=true" >> "$GITHUB_OUTPUT"

@@ -18,8 +18,9 @@ Die Webseite des WHIP-Stammtischs in Leipzig.
 
 [whip-leipzig.de](https://whip-leipzig.de) informiert über den WHIP-Stammtisch, eine
 BDSM-Community in Leipzig für Menschen unter ca. 40 Jahren, die auf Konsens, Kommunikation und
-Respekt aufbaut. Es gibt keine Formulare und kein Backend; die Seite besteht nur aus Markdown,
-das zu HTML gebaut wird.
+Respekt aufbaut. Die Seite selbst hat weder Formulare noch Backend: Sie wird aus Markdown und
+JSON-Daten zu statischem HTML gebaut. Termine und FAQ pflegt die Orga im separaten Admin-Backend
+(Repository `whip-admin`); jedes Speichern dort ist ein Commit auf `main`.
 
 Sie basiert auf [Eleventy](https://www.11ty.dev/) und [Pico CSS](https://picocss.com/) und wird
 per GitHub Actions als statische Seite auf GitHub Pages veröffentlicht.
@@ -64,6 +65,7 @@ _src/
 │   ├── base.njk            ← Standard-Layout für Textseiten (Titel + Markdown-Inhalt)
 │   ├── start-de.njk          ← Layout der deutschen Startseite, inkl. Terminliste
 │   ├── start-en.njk           ← Layout der englischen Startseite
+│   ├── start-einfach.njk       ← Layout der Startseite in einfacher Sprache
 │   └── templates/               ← Header (Sprachumschalter, Hauptnavigation) und Footer (rechtliche Links)
 ├── assets/
 │   ├── css/                       ← SCSS auf Basis von Pico CSS
@@ -75,6 +77,8 @@ _src/
 ├── feed.11ty.js                         ← generiert den iCal-Feed /treffen.ics aus den Terminen
 ├── redirects.11ty.js                     ← generiert Weiterleitungsseiten für alte, umbenannte englische URLs
 └── sitemap.11ty.js                        ← generiert /sitemap.xml
+lib/                                         ← Build-Helfer: FAQ (Prüfung und HTML), Uhrzeiten
+tests/                                       ← Barrierefreiheits-Tests (Playwright + axe)
 ```
 
 ## Mehrsprachigkeit
@@ -113,8 +117,11 @@ Datum, optionales Thema). Daraus entstehen automatisch:
 
 Jeder Push auf `main` löst [.github/workflows/main.yml](.github/workflows/main.yml) aus: Build
 mit Eleventy, Barrierefreiheits-Tests, Veröffentlichung über GitHub Pages. Schlägt ein Test fehl,
-wird nicht veröffentlicht. Pull Requests durchlaufen Build und Tests, ohne zu veröffentlichen. Eine Staging-Umgebung gibt es nicht, `main`
-ist production.
+wird nicht veröffentlicht. Ausnahme: Ändert sich seit dem letzten erfolgreichen Lauf nur
+`_src/_data/meetings.json` (Speichern im Admin-Backend), entfallen die Tests, damit neue Termine
+schnell online sind. Ein täglicher Lauf baut und testet alles neu und nimmt vergangene Termine
+von der Startseite. Pull Requests durchlaufen Build und Tests, ohne zu veröffentlichen. Eine
+Staging-Umgebung gibt es nicht, `main` ist production.
 
 ## Mitwirken
 

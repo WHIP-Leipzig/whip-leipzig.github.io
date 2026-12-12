@@ -6,8 +6,8 @@ itself, see [README.md](README.md).
 ## What this is
 
 A fully static [Eleventy](https://www.11ty.dev/) site in three variants (DE, DE in einfache
-Sprache, EN), served via GitHub
-Pages. No backend, no build step beyond Eleventy + Sass, no client-side JavaScript at all.
+Sprache, EN), served via GitHub Pages. No backend, no build step beyond Eleventy + Sass, no
+client-side JavaScript at all.
 
 ## Commands
 
@@ -60,24 +60,30 @@ again — the Sass plugin has been seen to skip recompiling when only a partial 
 - `_src/_data/navigation.json` / `_src/en/en.11tydata.json` (the `navigation` field) and
   `_src/_data/legallinks.json` / the same file (`legallinks` field) maintain header and footer
   navigation separately per language. A new page in the main nav needs entries in all three
-  variants (see einfache Sprache above).
+  variants (see einfache Sprache above). The admin's FAQ link dialog reads these files too
+  (`SITE_PAGE_PATHS` in whip-admin): moving one needs the same change there.
 - `_src/_data/faq.json` holds the whole FAQ, in all three variants: `overviewTitle`, then
   `groups`, each with a `title` and its `questions`. A question has two anchor ids, `id` (DE
   and einfache Sprache share it, so deep links work the same in both) and `enId`, and per
   variant (`de`, `einfach`, `en`) a short `label` for the "Auf einen Blick" overview, the
-  `question` and the `answer` (Markdown). The three `faq.md` pages are just an intro plus the
+  `question` and the `answer` (Markdown). The three `faq.md` pages hold little more than the
   `{% faqOverview %}` and `{% faqBody %}` shortcodes, rendered by `lib/faq.js`.
   - The admin backend edits this file and commits it like `meetings.json` — keep its shape
-    stable. An id is made from the question the first time its language is filled in (`""`
-    until then) and never changes after that, even when the question is reworded, so links keep
-    working.
+    stable. It rewrites the whole file (fixed key order, text trimmed) and is stricter than the
+    build (length limits: `LIMITS` in whip-admin's `src/lib/faq.ts`).
+  - An id is `""` until its language has a question, then fixed for good, even when the question
+    is reworded, so links keep working. The admin makes it from the question; by hand, do the
+    same: lowercase `a-z0-9` and hyphens (ä→ae, ö→oe, ü→ue, ß→ss), unique per language, and none
+    of the ids the page already has (`faq-overview`, `main`, `logo`).
   - A variant with label, question and answer all empty is left out of that page and its
     overview (e.g. a question not yet translated); half-filled is an error.
   - Answers may contain only the raw HTML the admin's editor makes: `<br/>`,
-    `<span lang="..">`, `<div class="callout">`. Meeting times go in as placeholders —
-    `{start}`, `{end}`, `{newcomerStart}`, `{newcomerLead}` — filled in from `lib/time.js`.
-  - `validateFaq` in `lib/faq.js` checks all of that when the build starts and stops the build
-    with a list of problems, so a bad save never goes live.
+    `<span lang="xx">`, `<div class="callout">`. Subheadings are `###`, below them `####` (the
+    question is the `<h2>`). Meeting times go in as placeholders — `{start}`, `{end}`,
+    `{newcomerStart}`, `{newcomerLead}` — filled in from `lib/time.js`.
+  - `validateFaq` in `lib/faq.js` checks all of that when each build starts (watch mode too)
+    and stops the build with a list of problems, so a bad save never goes live. whip-admin
+    repeats these checks in `src/lib/faq.ts`: change both together.
 - `site.name` from `_src/_data/site.json` is the site-wide title suffix (`<title>`, `og:title`,
   `twitter:title` all render as `{{ title }} | {{ site.name }}` in `header.njk`). There is no
   separate `site.title` — don't reference one.
@@ -124,8 +130,8 @@ without registering it anywhere. Per page: axe with the WCAG 2.2 AA tags plus be
 overflow at 320px or under WCAG text-spacing overrides, skip link first, no `a[role="button"]`,
 and 24px target spacing in the FAQ overview. CI runs them before upload, so a failure blocks the
 deploy (the daily scheduled run included). One exception: a push that changes nothing but
-`_src/_data/meetings.json` (an admin save) skips them, so new dates go live fast; the next
-scheduled run tests that state too. Widening this to other files means first checking that their
+`_src/_data/meetings.json` since the last successful run (an admin save) skips them, so new
+dates go live fast; the daily run tests that state too. Widening this to other files means first checking that their
 content can't break a check. Each check was confirmed to fail on a deliberately
 broken build — if a test is red, fix the site, don't loosen the test. Not covered automatically:
 whether foreign-language phrases carry `lang` (e.g. `<span lang="en">`) — check that by hand.
@@ -197,10 +203,11 @@ before, and it silently produced wrong event times, because ical-generator resol
 timezone using the **build machine's own local clock** (`Date.prototype.getHours()` etc.), not an
 actual Europe/Berlin conversion. That happened to look correct when built on a machine that was
 itself set to Europe/Berlin and wrong on GitHub Actions (UTC) — exactly the kind of bug that
-passes locally and breaks in CI. Emitting plain UTC instants (as `berlinIsoDateTime` + a bare
-`Z` suffix does) sidesteps the whole problem and is also what the ical-generator README itself
-recommends. If you need to verify this again, rebuild with `TZ=UTC npx eleventy` and
-`TZ=America/New_York npx eleventy` and diff `_site/treffen.ics` — it must not change.
+passes locally and breaks in CI. Handing ical-generator exact instants (what
+`berlinIsoDateTime` returns; the feed then writes them in UTC with a `Z`) sidesteps the whole
+problem and is also what the ical-generator README itself recommends. If you need to verify
+this again, rebuild with `TZ=UTC npx eleventy` and `TZ=America/New_York npx eleventy` and diff
+`_site/treffen.ics` — apart from `DTSTAMP`, it must not change.
 
 ## What's deliberately missing
 

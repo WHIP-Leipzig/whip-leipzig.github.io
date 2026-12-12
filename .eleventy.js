@@ -1,8 +1,7 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { IdAttributePlugin } from "@11ty/eleventy";
 import eleventySass from "eleventy-sass";
 import slugTranslations from "./_src/_data/slugTranslations.json" with { type: "json" };
-import faq from "./_src/_data/faq.json" with { type: "json" };
 import { faqBody, faqOverviewHtml, validateFaq } from "./lib/faq.js";
 import {
   berlinIsoDateTime,
@@ -81,7 +80,7 @@ export default function(eleventyConfig) {
 
   // JSON-LD (schema.org Event) for the upcoming meetings listed on the homepage.
   // Only the city is given as the event location: the exact venue is intentionally not
-  // published anywhere on the site (see faq.md), so this must not leak it either.
+  // published anywhere on the site (see the FAQ in _src/_data/faq.json), so this must not leak it either.
   eleventyConfig.addShortcode("eventsJsonLd", function(meetings, lang, pageUrl, siteUrl) {
     const names = eventNames[lang] || eventNames.de;
     const graph = meetings.map((meeting) => {
@@ -115,9 +114,13 @@ export default function(eleventyConfig) {
   });
 
   // The FAQ pages (faq.md in each variant) are an intro plus these two shortcodes, both built
-  // from _src/_data/faq.json — see lib/faq.js. The data is checked once, when the build starts:
-  // a broken entry (e.g. from the admin) stops the build instead of publishing a broken page.
-  validateFaq(faq);
+  // from _src/_data/faq.json — see lib/faq.js. The file is read and checked when each build
+  // starts (in watch mode too): a broken entry (e.g. from the admin) stops the build instead of
+  // publishing a broken page.
+  let faq;
+  eleventyConfig.on("eleventy.before", () => {
+    faq = validateFaq(JSON.parse(readFileSync(new URL("./_src/_data/faq.json", import.meta.url), "utf8")));
+  });
   eleventyConfig.addShortcode("faqOverview", function() {
     return faqOverviewHtml(faq, urlVariant(this.page.url));
   });
