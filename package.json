@@ -23,6 +23,6 @@
     "sass": "^1.109.0"
   },
   "dependencies": {
-    "ical-generator": "^11.1.4"
+    "ical-generator": "^11.1.5"
   }
 }
